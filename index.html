@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KomposKita</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+@font-face{font-family:'Fredoka';src:local('Fredoka One');}
+
+:root{
+  --bg:#e6eed1;
+  --card:#f5f0d0;
+  --card2:#f0edd2;
+  --text:#000;
+  --textsub:#8b7355;
+  --orange:#e07020;
+  --green1:#2d8a4e;
+  --green2:#5ab87a;
+  --green3:#b5d89a;
+  --navbg:#d4dfc0;
+  --red:#d32f2f;
+}
+
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+  background:var(--bg);
+  max-width:430px;
+  margin:0 auto;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+.page{display:none;padding-bottom:90px;min-height:100vh;}
+.page.active{display:block;}
+
+.header{
+  background:linear-gradient(180deg,#f5f0d0 0%,#e6eed1 100%);
+  padding:24px 16px 16px;
+  text-align:center;
+  border-bottom-left-radius:30px;
+  border-bottom-right-radius:30px;
+}
+.header h1{
+  font-size:14px;
+  color:var(--textsub);
+  font-weight:600;
+  letter-spacing:0.5px;
+  margin-bottom:4px;
+}
+.logo-img-wrap{display:flex;justify-content:center;margin-top:4px;}
+.logo-img{max-width:280px;width:100%;height:auto;}
+
+.carousel-section{
+  padding:16px 16px 0;
+  overflow:hidden;
+}
+.carousel-track{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:8px;
+}
+.carousel-track::-webkit-scrollbar{display:none;}
+.carousel-card{
+  min-width:85%;
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  scroll-snap-align:start;
+  flex-shrink:0;
+}
+.carousel-card .ingat{
+  color:var(--red);
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+.carousel-card p{
+  color:var(--textsub);
+  font-size:15px;
+  line-height:1.5;
+  margin-bottom:12px;
+}
+.carousel-card .sudah-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+.carousel-card .sudah-row span{
+  color:var(--textsub);
+  font-size:15px;
+  text-decoration:underline;
+}
+.checkbox-custom{
+  width:28px;height:28px;
+  border:3px solid var(--textsub);
+  border-radius:4px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;
+  transition:all 0.2s;
+}
+.checkbox-custom.checked{
+  background:var(--green1);
+  border-color:var(--green1);
+}
+.checkbox-custom.checked::after{
+  content:'✓';color:#fff;font-size:16px;font-weight:bold;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding:20px 16px;
+}
+.menu-item{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+  min-height:140px;
+}
+.menu-item:active{transform:scale(0.96);}
+.menu-item .icon-wrap{
+  width:70px;height:70px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:8px;
+}
+.menu-item .icon-wrap svg{width:64px;height:64px;}
+.menu-item .label{
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.3;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:100%;max-width:430px;
+  background:var(--navbg);
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:10px 0 14px;
+  border-top-left-radius:20px;
+  border-top-right-radius:20px;
+  z-index:100;
+  box-shadow:0 -2px 10px rgba(0,0,0,0.08);
+}
+.nav-item{
+  display:flex;flex-direction:column;
+  align-items:center;gap:2px;
+  cursor:pointer;
+  padding:4px 16px;
+  border-radius:12px;
+  transition:background 0.2s;
+}
+.nav-item:active{background:rgba(0,0,0,0.05);}
+.nav-item svg{width:28px;height:28px;}
+.nav-item span{font-size:11px;font-weight:700;color:var(--text);}
+.nav-item.active span{color:var(--green1);}
+
+.page-header{
+  background:linear-gradient(180deg,#f5f0d0 0%,#e6eed1 100%);
+  padding:16px 16px 20px;
+  text-align:center;
+  border-bottom-left-radius:30px;
+  border-bottom-right-radius:30px;
+}
+.page-header .logo-small{
+  font-family:'Georgia',serif;
+  font-size:22px;
+  font-weight:bold;
+  font-style:italic;
+  text-align:left;
+  margin-bottom:8px;
+}
+.page-header .page-icon{
+  width:80px;height:80px;
+  margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.page-header .page-icon svg{width:72px;height:72px;}
+.page-header .page-title{
+  font-size:18px;
+  font-weight:900;
+  color:var(--text);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.card-list{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.info-card{
+  background:var(--card);
+  border-radius:16px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.info-card .card-icon{
+  width:60px;height:60px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.info-card .card-icon svg{width:52px;height:52px;}
+.info-card .card-body h3{
+  font-size:16px;
+  font-weight:900;
+  color:var(--text);
+  margin-bottom:3px;
+}
+.info-card .card-body p{
+  font-size:13px;
+  color:var(--textsub);
+  line-height:1.4;
+  font-weight:600;
+}
+.info-card .card-body .arrow{
+  color:var(--textsub);
+}
+
+.form-section{padding:16px;}
+.form-card{
+  background:var(--card);
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom:14px;
+}
+.form-card h3{
+  font-size:16px;
+  font-weight:900;
+  text-align:center;
+  margin-bottom:4px;
+}
+.form-card .sub{
+  font-size:13px;
+  text-align:center;
+  color:var(--textsub);
+  font-weight:600;
+  margin-bottom:14px;
+}
+.vehicle-grid{
+  display:flex;
+  gap:12px;
+}
+.vehicle-option{
+  flex:1;
+  background:var(--card2);
+  border-radius:16px;
+  padding:14px 8px;
+  text-align:center;
+  cursor:pointer;
+  border:3px solid transparent;
+  transition:border-color 0.2s;
+}
+.vehicle-option.selected{border-color:var(--green1);}
+.vehicle-option .v-name{
+  font-size:15px;
+  font-weight:900;
+  color:var(--text);
+}
+.vehicle-option .v-range{
+  font-size:12px;
+  color:var(--green1);
+  font-weight:600;
+  margin-bottom:8px;
+}
+.vehicle-option svg{width:60px;height:40px;}
+
+.form-group{margin-bottom:14px;}
+.form-group label{
+  display:block;
+  font-size:15px;
+  font-weight:900;
+  color:var(--text);
+  margin-bottom:8px;
+}
+.form-group input,.form-group select{
+  width:100%;
+  padding:14px 16px;
+  border:none;
+  border-radius:16px;
+  background:var(--card2);
+  font-size:15px;
+  font-family:inherit;
+  outline:none;
+  color:var(--text);
+}
+
+.ongkos-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:8px;
+}
+.ongkos-display{
+  flex:1;
+  background:var(--card2);
+  border-radius:16px;
+  padding:14px 16px;
+  font-size:15px;
+  color:var(--textsub);
+  font-weight:600;
+}
+.btn-kirim{
+  background:var(--card2);
+  border:none;
+  border-radius:16px;
+  padding:14px 28px;
+  font-size:16px;
+  font-weight:900;
+  color:var(--text);
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.btn-kirim:active{transform:scale(0.95);}
+
+.modal-overlay{
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:200;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.modal-overlay.show{display:flex;}
+.modal{
+  background:#fff;
+  border-radius:20px;
+  padding:28px 24px;
+  max-width:340px;
+  width:100%;
+  text-align:center;
+}
+.modal h3{font-size:18px;font-weight:900;margin-bottom:8px;}
+.modal p{font-size:14px;color:var(--textsub);margin-bottom:16px;line-height:1.5;}
+.modal button{
+  background:var(--green1);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  padding:12px 32px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+.modal button:active{transform:scale(0.96);}
+
+.buy-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.buy-card:active{transform:scale(0.97);}
+.buy-card.selected{border-color:var(--green1);}
+
+.slider-labels{display:flex;justify-content:space-between;margin-bottom:8px;}
+.slider-labels span{font-size:12px;color:var(--textsub);font-weight:600;}
+
+.buy-slider{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:12px;border-radius:8px;
+  background:linear-gradient(to right,var(--green1) 0%,var(--green1) var(--val,0%),var(--card2) var(--val,0%),var(--card2) 100%);
+  outline:none;
+}
+.buy-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--green1);border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;
+}
+.buy-slider::-moz-range-thumb{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--green1);border:3px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;
+}
+
+.slider-desc{text-align:center;font-size:13px;color:var(--textsub);font-weight:600;margin-top:8px;}
+
+.ringkasan-box{
+  background:var(--card2);border-radius:12px;padding:14px 16px;
+}
+.ringkasan-box p{font-size:14px;color:var(--text);font-weight:600;line-height:1.6;}
+
+.btn-buy{
+  width:100%;padding:14px;border:none;border-radius:16px;
+  background:var(--green1);color:#fff;font-size:16px;font-weight:900;
+  cursor:pointer;transition:transform 0.2s;margin-top:8px;
+}
+.btn-buy:active{transform:scale(0.96);}
+
+.stall-dropdown{
+  position:absolute;left:16px;right:16px;
+  background:#fff;border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);
+  z-index:50;display:none;overflow:hidden;
+  max-height:200px;overflow-y:auto;
+}
+.stall-dropdown.show{display:block;}
+.stall-dropdown-item{
+  padding:12px 16px;cursor:pointer;
+  font-size:14px;font-weight:600;color:var(--text);
+  border-bottom:1px solid #eee;
+}
+.stall-dropdown-item:last-child{border-bottom:none;}
+.stall-dropdown-item:active{background:var(--card2);}
+.stall-dropdown-item .stall-dist{font-size:12px;color:var(--textsub);font-weight:400;}
+
+.stall-info{margin-top:10px;}
+.stall-info p{font-size:13px;color:var(--textsub);line-height:1.6;font-weight:600;margin-bottom:6px;}
+.stall-info strong{color:var(--text);}
+
+.exchange-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.exchange-card:active{transform:scale(0.97);}
+.exchange-card.selected{border-color:var(--green1);}
+
+.stall-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.stall-card:active{transform:scale(0.97);}
+.stall-card.selected{border-color:var(--green1);}
+
+.splash-wrap{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:40px 24px;
+  background:linear-gradient(180deg,#f5f0d0 0%,#e6eed1 50%,#d4dfc0 100%);
+}
+.splash-logo{margin-bottom:20px;}
+.splash-logo-img{max-width:260px;width:100%;height:auto;}
+.splash-tagline{
+  font-size:15px;color:var(--textsub);font-weight:600;
+  margin-bottom:40px;text-align:center;
+}
+.splash-form{
+  width:100%;max-width:320px;text-align:center;
+}
+.splash-label{
+  display:block;font-size:14px;font-weight:700;
+  color:var(--text);margin-bottom:12px;
+}
+.splash-input{
+  width:100%;padding:16px 20px;border:3px solid var(--card);
+  border-radius:16px;background:#fff;font-size:16px;
+  font-family:inherit;outline:none;color:var(--text);
+  text-align:center;font-weight:600;
+  transition:border-color 0.2s;
+}
+.splash-input:focus{border-color:var(--green1);}
+.splash-input::placeholder{color:#bbb;font-weight:400;}
+.splash-btn{
+  width:100%;padding:16px;border:none;border-radius:16px;
+  background:var(--green1);color:#fff;font-size:17px;
+  font-weight:900;cursor:pointer;margin-top:16px;
+  transition:transform 0.2s,opacity 0.2s;
+}
+.splash-btn:active{transform:scale(0.96);opacity:0.9;}
+.splash-btn:disabled{opacity:0.4;cursor:not-allowed;}
+</style>
+</head>
+<body>
+
+<div class="page active" id="page-splash">
+  <div class="splash-wrap">
+    <div class="splash-logo">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" class="splash-logo-img">
+    </div>
+    <div class="splash-tagline">Start managing your organic waste</div>
+    <div class="splash-form">
+      <label class="splash-label">Enter your name to start</label>
+      <input type="text" id="splash-name" class="splash-input" placeholder="Your name..." maxlength="20" autofocus>
+      <button class="splash-btn" onclick="startApp()">Start</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-home">
+  <div class="header">
+    <h1 id="greeting-text">WELCOME TO</h1>
+    <div class="logo-img-wrap">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" class="logo-img">
+    </div>
+  </div>
+
+  <div class="carousel-section">
+    <div class="carousel-track">
+      <div class="carousel-card">
+        <div class="ingat">Remember!</div>
+        <p>Have you separated your kitchen waste today?</p>
+        <div class="sudah-row">
+          <span>Done</span>
+          <div class="checkbox-custom" onclick="toggleCheck(this)"></div>
+        </div>
+      </div>
+      <div class="carousel-card">
+        <div class="ingat" style="color:var(--green1);">Good News!</div>
+        <p>A new KomposKita stall has opened near you! Visit now and exchange your organic waste.</p>
+      </div>
+      <div class="carousel-card">
+        <div class="ingat" style="color:var(--green1);">Delivery Successful!</div>
+        <p>Your organic waste has been successfully sent. Thank you for contributing to the environment!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-item" onclick="navigateTo('page-stalls')">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="40" width="44" height="48" rx="4" fill="#000"/>
+          <rect x="32" y="36" width="36" height="6" rx="2" fill="#000"/>
+          <rect x="38" y="50" width="24" height="3" rx="1" fill="#fff"/>
+          <path d="M44 60 C44 56 56 56 56 60 C56 64 44 64 44 60Z" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M50 56v8" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="68" cy="30" r="14" fill="#e53935"/>
+          <path d="M68 22v16M60 30h16" stroke="#fff" stroke-width="3"/>
+          <path d="M36 72 C36 72 38 66 44 66 C50 66 50 72 50 72" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="label">Nearest<br>KomposKita<br>Stalls</div>
+    </div>
+    <div class="menu-item" onclick="navigateTo('page-exchange')">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="40" width="50" height="42" rx="6" fill="#000"/>
+          <rect x="30" y="36" width="40" height="6" rx="3" fill="#000"/>
+          <ellipse cx="50" cy="38" rx="18" ry="4" fill="#000"/>
+          <circle cx="38" cy="30" r="4" fill="#000"/>
+          <circle cx="50" cy="26" r="5" fill="#000"/>
+          <circle cx="62" cy="30" r="4" fill="#000"/>
+          <path d="M46 22 C48 18 52 18 54 22" stroke="#000" stroke-width="2" fill="none"/>
+          <path d="M50 26v-4" stroke="#000" stroke-width="1.5"/>
+          <path d="M35 55 C35 48 42 44 50 44 C58 44 65 48 65 55 C65 62 58 66 50 66 C42 66 35 62 35 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M42 52 C44 48 48 50 50 54 C52 50 56 48 58 52" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M44 58 C46 56 50 58 50 58 C50 58 54 56 56 58" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="label">Exchange<br>organic waste</div>
+    </div>
+    <div class="menu-item" onclick="navigateTo('page-buy')">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="42" width="50" height="40" rx="6" fill="#000"/>
+          <rect x="30" y="38" width="40" height="6" rx="3" fill="#000"/>
+          <ellipse cx="50" cy="40" rx="18" ry="4" fill="#000"/>
+          <path d="M50 38 C50 38 54 28 58 24" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M56 22 C60 18 66 22 62 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M35 58 C35 50 42 46 50 46 C58 46 65 50 65 58 C65 66 58 70 50 70 C42 70 35 66 35 58Z" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M42 55 C44 51 48 53 50 57 C52 53 56 51 58 55" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M44 62 C46 60 50 62 50 62 C50 62 54 60 56 62" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="label">Buy Compost</div>
+    </div>
+    <div class="menu-item" onclick="navigateTo('page-send')">
+      <div class="icon-wrap">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="32" width="55" height="32" rx="4" fill="#000"/>
+          <rect x="63" y="40" width="22" height="24" rx="3" fill="#000"/>
+          <rect x="66" y="42" width="16" height="10" rx="2" fill="#fff" opacity="0.3"/>
+          <circle cx="28" cy="70" r="9" fill="#000"/>
+          <circle cx="28" cy="70" r="4" fill="#fff"/>
+          <circle cx="75" cy="70" r="9" fill="#000"/>
+          <circle cx="75" cy="70" r="4" fill="#fff"/>
+          <path d="M22 42 L30 36 L42 36 L48 42" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M52 42 L58 36" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M18 50 L26 44 L34 50 L26 56 Z" stroke="#fff" stroke-width="1.5" fill="none"/>
+          <path d="M26 44v12M18 50h16" stroke="#fff" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="label">Send organic<br>waste</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-activities">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 15 L80 35 L80 65 L50 85 L20 65 L20 35 Z" stroke="#000" stroke-width="4" fill="none"/>
+        <path d="M35 50 L50 35 L65 50 L50 65 Z" stroke="#000" stroke-width="3" fill="none"/>
+        <path d="M50 35v30" stroke="#000" stroke-width="2"/>
+        <path d="M35 50h30" stroke="#000" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="page-title">YOUR ACTIVITIES</div>
+  </div>
+  <div class="card-list" id="activities-list">
+  </div>
+</div>
+
+<div class="page" id="page-buy">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+        <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+        <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+        <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+        <path d="M58 24 C62 20 66 22 64 28" stroke="#000" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <div class="page-title">BUY COMPOST</div>
+  </div>
+  <div class="card-list" id="buy-list">
+    <div class="info-card buy-card" onclick="selectProduct('dry-compost')" data-product="dry-compost">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+          <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+          <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Dry Compost</h3>
+        <p>IDR 5,000/kg – 2 kg green waste<br>From: KomposKita Goalpara</p>
+      </div>
+    </div>
+    <div class="info-card buy-card" onclick="selectProduct('poc')" data-product="poc">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+          <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+          <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+          <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Liquid Organic Fertilizer (POC)</h3>
+        <p>IDR 20,000/L – 2 kg green waste<br>From: KomposKita Goalpara</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="purchase-form" id="purchase-form" style="display:none;padding:0 16px 16px;">
+    <div class="form-card">
+      <h3 id="purchase-title">Dry Compost</h3>
+      <div class="sub" id="purchase-sub">Select the amount you want to buy</div>
+
+      <div class="form-group">
+        <label>Amount</label>
+        <input type="number" id="buy-amount" value="1" min="0.5" step="0.5" oninput="updatePrice()">
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="slider-labels">
+          <span>Full cash</span>
+          <span>Mixed</span>
+          <span>Full waste</span>
+        </div>
+        <input type="range" id="buy-slider" min="0" max="100" value="0" oninput="updatePrice()" class="buy-slider">
+        <div class="slider-desc" id="slider-desc">Pay entirely with cash</div>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Summary</label>
+        <div class="ringkasan-box" id="ringkasan-box">
+          <p id="ringkasan-text">Pay: IDR 5,000</p>
+        </div>
+      </div>
+
+      <button class="btn-buy" onclick="buyCompost()">Buy</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-send">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="30" width="55" height="35" rx="4" fill="#000"/>
+        <rect x="70" y="40" width="15" height="25" rx="3" fill="#000"/>
+        <circle cx="32" cy="70" r="8" fill="#000"/>
+        <circle cx="32" cy="70" r="4" fill="#fff"/>
+        <circle cx="75" cy="70" r="8" fill="#000"/>
+        <circle cx="75" cy="70" r="4" fill="#fff"/>
+        <text x="28" y="52" fill="#fff" font-size="16" font-weight="bold">♻</text>
+      </svg>
+    </div>
+    <div class="page-title">LET'S SEND YOUR ORGANIC WASTE!</div>
+  </div>
+  <div class="form-section">
+    <div class="form-card">
+      <h3>Choose your delivery vehicle</h3>
+      <div class="sub">Please note the recommendation</div>
+      <div class="vehicle-grid">
+        <div class="vehicle-option selected" onclick="selectVehicle(this,'motorcycle')">
+          <div class="v-name">Motorcycle</div>
+          <div class="v-range">1-140 L</div>
+          <svg viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="38" r="8" fill="#000"/>
+            <circle cx="18" cy="38" r="3" fill="#fff"/>
+            <circle cx="62" cy="38" r="8" fill="#000"/>
+            <circle cx="62" cy="38" r="3" fill="#fff"/>
+            <path d="M18 38 L30 20 L45 20 L50 30 L62 38" stroke="#000" stroke-width="3" fill="none"/>
+            <path d="M30 20 L25 14 L35 14" stroke="#000" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="vehicle-option" onclick="selectVehicle(this,'truck')">
+          <div class="v-name">Pick-up truck</div>
+          <div class="v-range">9K – 1.5M L</div>
+          <svg viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="15" width="50" height="22" rx="3" fill="#000"/>
+            <rect x="55" y="22" width="20" height="15" rx="2" fill="#000"/>
+            <circle cx="20" cy="40" r="6" fill="#000"/>
+            <circle cx="20" cy="40" r="2.5" fill="#fff"/>
+            <circle cx="62" cy="40" r="6" fill="#000"/>
+            <circle cx="62" cy="40" r="2.5" fill="#fff"/>
+            <rect x="58" y="24" width="14" height="8" rx="1" fill="#fff" opacity="0.3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Enter pickup address</h3>
+      <div class="form-group" style="margin-top:10px;">
+        <input type="text" placeholder="" id="address">
+      </div>
+    </div>
+
+    <div class="form-card" style="position:relative;">
+      <h3>Target KomposKita stall:</h3>
+      <div class="form-group" style="margin-top:10px;">
+        <input type="text" placeholder="Type stall name..." id="stall-destination" oninput="filterStalls()" onfocus="filterStalls()">
+      </div>
+      <div class="stall-dropdown" id="stall-dropdown"></div>
+    </div>
+
+    <div style="padding:0 0 4px;">
+      <h3 style="font-size:16px;font-weight:900;">Shipping cost:</h3>
+    </div>
+    <div class="ongkos-row">
+      <div class="ongkos-display" id="shipping-display">-</div>
+      <button class="btn-kirim" onclick="sendWaste()">Send!</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-stalls">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="40" width="50" height="45" rx="4" fill="#000"/>
+        <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+        <circle cx="65" cy="32" r="12" fill="#e53935"/>
+        <path d="M65 25v14M58 32h14" stroke="#fff" stroke-width="3"/>
+        <text x="35" y="76" fill="#fff" font-size="18" font-weight="bold">♻</text>
+      </svg>
+    </div>
+    <div class="page-title">NEAREST KOMPOSKITA STALLS</div>
+  </div>
+  <div class="card-list" id="stall-list">
+    <div class="info-card stall-card" onclick="showStallDetail('goalpara')" data-stall="goalpara">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="40" width="50" height="45" rx="4" fill="#000"/>
+          <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+          <text x="35" y="76" fill="#fff" font-size="18" font-weight="bold">♻</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Goalpara KomposKita</h3>
+        <p>1 km<br>Services: Exchange organic waste, buy compost, send organic waste</p>
+      </div>
+    </div>
+    <div class="info-card stall-card" onclick="showStallDetail('selabintana')" data-stall="selabintana">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="40" width="50" height="45" rx="4" fill="#000"/>
+          <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+          <text x="35" y="76" fill="#fff" font-size="18" font-weight="bold">♻</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Selabintana KomposKita</h3>
+        <p>2 km<br>Services: Exchange organic waste, buy compost, send organic waste</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stall-detail" id="stall-detail" style="display:none;padding:0 16px 16px;">
+    <div class="form-card">
+      <h3 id="stall-detail-name">Goalpara KomposKita</h3>
+      <div class="stall-info" id="stall-detail-info"></div>
+      <button class="btn-buy" onclick="closeStallDetail()" style="margin-top:12px;">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-exchange">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+        <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+        <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+        <circle cx="42" cy="28" r="3" fill="#000"/>
+        <circle cx="50" cy="25" r="3" fill="#000"/>
+        <circle cx="58" cy="28" r="3" fill="#000"/>
+      </svg>
+    </div>
+    <div class="page-title">EXCHANGE ORGANIC WASTE</div>
+  </div>
+  <div class="card-list" id="exchange-list">
+    <div class="info-card exchange-card" onclick="selectWaste('green')" data-waste="green">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+          <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+          <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+          <circle cx="42" cy="28" r="3" fill="#000"/>
+          <circle cx="50" cy="25" r="3" fill="#000"/>
+          <circle cx="58" cy="28" r="3" fill="#000"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Green Waste</h3>
+        <p>IDR 2,000/kg<br><span class="arrow">→</span> Nearest stall price: KomposKita Goalpara</p>
+      </div>
+    </div>
+    <div class="info-card exchange-card" onclick="selectWaste('brown')" data-waste="brown">
+      <div class="card-icon">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+          <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+          <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+          <circle cx="42" cy="28" r="3" fill="#000"/>
+          <circle cx="50" cy="25" r="3" fill="#000"/>
+          <circle cx="58" cy="28" r="3" fill="#000"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <h3>Brown Waste (dry)</h3>
+        <p>IDR 3,000/kg<br><span class="arrow">→</span> Nearest stall price: KomposKita Goalpara</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="exchange-form" id="exchange-form" style="display:none;padding:0 16px 16px;">
+    <div class="form-card">
+      <h3 id="exchange-title">Green Waste</h3>
+      <div class="sub" id="exchange-sub">Select how many kg you want to exchange</div>
+
+      <div class="form-group">
+        <label>Amount (kg)</label>
+        <input type="number" id="exchange-amount" value="1" min="0.5" step="0.5" oninput="updateExchange()">
+      </div>
+
+      <div class="form-group">
+        <label>Exchange with</label>
+        <div class="slider-labels">
+          <span>Full cash</span>
+          <span>Mixed</span>
+          <span>Full compost/POC</span>
+        </div>
+        <input type="range" id="exchange-slider" min="0" max="100" value="0" oninput="updateExchange()" class="buy-slider">
+        <div class="slider-desc" id="exchange-slider-desc">Exchange entirely for cash</div>
+      </div>
+
+      <div class="form-group">
+        <label>Exchange Summary</label>
+        <div class="ringkasan-box" id="exchange-ringkasan">
+          <p id="exchange-ringkasan-text"></p>
+        </div>
+      </div>
+
+      <button class="btn-buy" onclick="exchangeWaste()">Exchange</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-help">
+  <div class="page-header">
+    <div class="logo-small">
+      <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
+    </div>
+    <div class="page-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 70 C30 70 35 50 50 50 C65 50 70 70 70 70" stroke="#000" stroke-width="4" fill="none"/>
+        <path d="M50 50 V25" stroke="#000" stroke-width="3"/>
+        <path d="M40 35 C40 25 60 25 60 35" stroke="#000" stroke-width="3" fill="none"/>
+        <ellipse cx="38" cy="20" rx="6" ry="4" fill="#000" transform="rotate(-20 38 20)"/>
+        <ellipse cx="62" cy="20" rx="6" ry="4" fill="#000" transform="rotate(20 62 20)"/>
+      </svg>
+    </div>
+    <div class="page-title">HELP</div>
+  </div>
+  <div class="card-list">
+    <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">What is KomposKita?</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">KomposKita is a platform that connects people to exchange organic waste into compost, and to buy quality compost from the nearest stalls.</p>
+    </div>
+    <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">How to exchange waste?</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Bring your organic waste to the nearest KomposKita stall. Our team will weigh it and provide compensation in cash or compost.</p>
+    </div>
+    <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">Contact Us</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Email: hello@komposkita.id<br>Phone: +62 812-3456-7890</p>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="navTo('activities')" data-nav="activities">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 6 L33 28 H7 Z" stroke="#000" stroke-width="2.5" fill="none"/>
+      <path d="M20 6 L12 20 H28 Z" stroke="#000" stroke-width="2" fill="none"/>
+      <path d="M15 22 C15 18 25 18 25 22 C25 26 15 26 15 22Z" stroke="#000" stroke-width="1.5" fill="none"/>
+      <circle cx="20" cy="13" r="2" fill="#000"/>
+      <path d="M20 15v4" stroke="#000" stroke-width="1.5"/>
+    </svg>
+    <span>Activities</span>
+  </div>
+  <div class="nav-item" onclick="navTo('home')" data-nav="home">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 22 L20 8 L35 22" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 20 V34 H16 V26 H24 V34 H32 V20" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Home</span>
+  </div>
+  <div class="nav-item" onclick="navTo('help')" data-nav="help">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 28 C12 28 14 20 20 20 C26 20 28 28 28 28" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M20 20 V12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16 14 C16 10 20 8 20 8 C20 8 24 10 24 14" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M14 16 C10 14 10 10 14 10" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M26 16 C30 14 30 10 26 10" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M12 28 C12 30 14 32 20 32 C26 32 28 30 28 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span>Help</span>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Success!</h3>
+    <p id="modal-msg">Your green waste delivery has been received.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+let currentPage='activities';
+const pageMap={
+  'activities':'page-activities',
+  'home':'page-home',
+  'help':'page-help'
+};
+
+const produkData={
+  'dry-compost':{name:'Dry Compost',harga:5000,waste:2,unit:'kg',asal:'KomposKita Goalpara'},
+  'poc':{name:'Liquid Organic Fertilizer (POC)',harga:20000,waste:2,unit:'L',asal:'KomposKita Goalpara'}
+};
+
+const stallData=[
+  {id:'goalpara',name:'Goalpara KomposKita',dist:'1 km',addr:'Jl. Raya Goalpara No. 45, Kec. Ciampea, Kab. Bogor',cp:'+62 812-9876-1234',services:'Exchange organic waste, Buy compost, Send organic waste'},
+  {id:'selabintana',name:'Selabintana KomposKita',dist:'2 km',addr:'Jl. Selabintana No. 12, Kec. Ciampea, Kab. Bogor',cp:'+62 813-4567-8901',services:'Exchange organic waste, Buy compost, Send organic waste'}
+];
+
+const shippingRates={
+  'motorcycle':{1:2000,2:3000},
+  'truck':{1:3000,2:4000}
+};
+
+const wasteData={
+  'green':{name:'Green Waste',harga:2000,ratio:2},
+  'brown':{name:'Brown Waste (dry)',harga:3000,ratio:3}
+};
+
+let selectedProduct=null;
+let selectedWaste=null;
+let selectedVehicle='motorcycle';
+let selectedStall=null;
+
+function navTo(nav){
+  currentPage=nav;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageMap[nav]).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`[data-nav="${nav}"]`).classList.add('active');
+}
+
+function navigateTo(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(pageId==='page-buy') resetBuyForm();
+  if(pageId==='page-exchange') resetExchangeForm();
+  if(pageId==='page-send') resetSendForm();
+}
+
+function toggleCheck(el){
+  el.classList.toggle('checked');
+}
+
+function selectVehicle(el,type){
+  selectedVehicle=type;
+  document.querySelectorAll('.vehicle-option').forEach(v=>v.classList.remove('selected'));
+  el.classList.add('selected');
+  updateShipping();
+}
+
+function filterStalls(){
+  const val=document.getElementById('stall-destination').value.toLowerCase();
+  const dd=document.getElementById('stall-dropdown');
+  const filtered=stallData.filter(s=>s.name.toLowerCase().includes(val));
+  if(val.length===0||filtered.length===0){dd.classList.remove('show');return;}
+  dd.innerHTML=filtered.map(s=>`<div class="stall-dropdown-item" onclick="selectStall('${s.id}')">${s.name}<div class="stall-dist">${s.dist}</div></div>`).join('');
+  dd.classList.add('show');
+}
+
+function selectStall(id){
+  const s=stallData.find(x=>x.id===id);
+  selectedStall=s;
+  document.getElementById('stall-destination').value=s.name;
+  document.getElementById('stall-dropdown').classList.remove('show');
+  updateShipping();
+}
+
+function updateShipping(){
+  if(!selectedStall)return;
+  const distNum=parseInt(selectedStall.dist);
+  const rate=shippingRates[selectedVehicle][distNum];
+  document.getElementById('shipping-display').textContent=rate?'IDR '+rate.toLocaleString('en-US'):'-';
+}
+
+function sendWaste(){
+  const address=document.getElementById('address').value.trim();
+  if(!selectedStall||!address){
+    document.getElementById('modal-title').textContent='Warning';
+    document.getElementById('modal-msg').textContent='Please fill in the pickup address and select the destination stall.';
+    document.getElementById('modal').classList.add('show');
+    return;
+  }
+  const distNum=parseInt(selectedStall.dist);
+  const rate=shippingRates[selectedVehicle][distNum];
+  const vName=selectedVehicle==='motorcycle'?'Motorcycle':'Pick-up truck';
+
+  let detail=`Vehicle: ${vName}<br>Address: ${address}<br>Destination stall: ${selectedStall.name}<br>Distance: ${selectedStall.dist}`;
+  if(rate) detail+=`<br>Shipping cost: IDR ${rate.toLocaleString('en-US')}`;
+
+  addActivity('Waste Delivery',detail);
+  resetSendForm();
+  navTo('home');
+}
+
+function resetSendForm(){
+  selectedStall=null;
+  document.getElementById('address').value='';
+  document.getElementById('stall-destination').value='';
+  document.getElementById('shipping-display').textContent='-';
+  document.getElementById('stall-dropdown').classList.remove('show');
+}
+
+function selectProduct(product){
+  selectedProduct=product;
+  document.querySelectorAll('.buy-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector(`[data-product="${product}"]`).classList.add('selected');
+
+  const form=document.getElementById('purchase-form');
+  form.style.display='block';
+  document.getElementById('purchase-title').textContent=produkData[product].name;
+  document.getElementById('purchase-sub').textContent='Select the amount you want to buy';
+
+  const slider=document.getElementById('buy-slider');
+  slider.value=0;
+  slider.style.setProperty('--val','0%');
+  document.getElementById('buy-amount').value=1;
+  updatePrice();
+
+  setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function updatePrice(){
+  if(!selectedProduct)return;
+  const p=produkData[selectedProduct];
+  const amount=parseFloat(document.getElementById('buy-amount').value)||0;
+  const sliderVal=parseInt(document.getElementById('buy-slider').value);
+
+  document.getElementById('buy-slider').style.setProperty('--val',sliderVal+'%');
+
+  const cashPercent=(100-sliderVal)/100;
+  const wastePercent=sliderVal/100;
+
+  const payCash=Math.round(p.harga*amount*cashPercent);
+  const payWaste=(p.waste*amount*wastePercent).toFixed(1);
+
+  let desc='';
+  if(sliderVal===0) desc='Pay entirely with cash';
+  else if(sliderVal===100) desc='Pay entirely with green waste';
+  else desc='Mixed: pay partly cash, partly green waste';
+  document.getElementById('slider-desc').textContent=desc;
+
+  let summary='';
+  if(payCash>0) summary+=`Cash: IDR ${payCash.toLocaleString('en-US')}`;
+  if(payWaste>0){if(summary) summary+='<br>';summary+=`Waste: ${payWaste} kg green waste`;}
+  if(!summary) summary='Pay: IDR 0';
+  document.getElementById('ringkasan-text').innerHTML=summary;
+}
+
+function resetBuyForm(){
+  selectedProduct=null;
+  document.querySelectorAll('.buy-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('purchase-form').style.display='none';
+}
+
+function buyCompost(){
+  if(!selectedProduct)return;
+  const p=produkData[selectedProduct];
+  const amount=parseFloat(document.getElementById('buy-amount').value)||0;
+  const sliderVal=parseInt(document.getElementById('buy-slider').value);
+
+  const cashPercent=(100-sliderVal)/100;
+  const wastePercent=sliderVal/100;
+
+  const payCash=Math.round(p.harga*amount*cashPercent);
+  const payWaste=(p.waste*amount*wastePercent).toFixed(1);
+
+  let method='';
+  if(sliderVal===0) method='Direct';
+  else if(sliderVal===100) method='Waste exchange';
+  else method='Mixed';
+
+  let detail=`${p.name}: ${amount} ${p.unit}<br>Stall: ${p.asal}<br>Method: ${method}`;
+  if(payCash>0) detail+=`<br>Cash: IDR ${payCash.toLocaleString('en-US')}`;
+  if(payWaste>0) detail+=`<br>Waste: ${payWaste} kg green waste`;
+
+  addActivity('Compost Purchase',detail);
+  resetBuyForm();
+  navTo('home');
+}
+
+function selectWaste(type){
+  selectedWaste=type;
+  document.querySelectorAll('.exchange-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector(`[data-waste="${type}"]`).classList.add('selected');
+
+  const form=document.getElementById('exchange-form');
+  form.style.display='block';
+  document.getElementById('exchange-title').textContent=wasteData[type].name;
+  document.getElementById('exchange-sub').textContent='Select how many kg you want to exchange';
+
+  const slider=document.getElementById('exchange-slider');
+  slider.value=0;
+  slider.style.setProperty('--val','0%');
+  document.getElementById('exchange-amount').value=1;
+  updateExchange();
+
+  setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function updateExchange(){
+  if(!selectedWaste)return;
+  const w=wasteData[selectedWaste];
+  const amount=parseFloat(document.getElementById('exchange-amount').value)||0;
+  const sliderVal=parseInt(document.getElementById('exchange-slider').value);
+
+  document.getElementById('exchange-slider').style.setProperty('--val',sliderVal+'%');
+
+  const cashPercent=(100-sliderVal)/100;
+  const komposPercent=sliderVal/100;
+
+  const totalValue=w.harga*amount;
+  const getCash=Math.round(totalValue*cashPercent);
+  const getKompos=(amount/w.ratio*komposPercent).toFixed(1);
+
+  let desc='';
+  if(sliderVal===0) desc='Exchange entirely for cash';
+  else if(sliderVal===100) desc='Exchange entirely for compost/POC';
+  else desc='Mixed: partly cash, partly compost/POC';
+  document.getElementById('exchange-slider-desc').textContent=desc;
+
+  let summary=`Total value: IDR ${totalValue.toLocaleString('en-US')}<br>`;
+  if(getCash>0) summary+=`Cash: IDR ${getCash.toLocaleString('en-US')}<br>`;
+  if(getKompos>0) summary+=`Compost/POC: ${getKompos} kg/L`;
+  document.getElementById('exchange-ringkasan-text').innerHTML=summary;
+}
+
+function resetExchangeForm(){
+  selectedWaste=null;
+  document.querySelectorAll('.exchange-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('exchange-form').style.display='none';
+}
+
+function exchangeWaste(){
+  if(!selectedWaste)return;
+  const w=wasteData[selectedWaste];
+  const amount=parseFloat(document.getElementById('exchange-amount').value)||0;
+  const sliderVal=parseInt(document.getElementById('exchange-slider').value);
+
+  const cashPercent=(100-sliderVal)/100;
+  const komposPercent=sliderVal/100;
+
+  const totalValue=w.harga*amount;
+  const getCash=Math.round(totalValue*cashPercent);
+  const getKompos=(amount/w.ratio*komposPercent).toFixed(1);
+
+  let method='';
+  if(sliderVal===0) method='Full cash';
+  else if(sliderVal===100) method='Full compost/POC';
+  else method='Mixed';
+
+  let detail=`Type: ${w.name}<br>Weight: ${amount} kg<br>Value: IDR ${totalValue.toLocaleString('en-US')}<br>Method: ${method}`;
+  if(getCash>0) detail+=`<br>Cash: IDR ${getCash.toLocaleString('en-US')}`;
+  if(getKompos>0) detail+=`<br>Compost/POC: ${getKompos} kg/L`;
+  detail+=`<br>Stall: KomposKita Goalpara`;
+
+  addActivity('Waste Exchange',detail);
+  resetExchangeForm();
+  navTo('home');
+}
+
+function showStallDetail(id){
+  const s=stallData.find(x=>x.id===id);
+  document.querySelectorAll('.stall-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector(`[data-stall="${id}"]`).classList.add('selected');
+
+  const detail=document.getElementById('stall-detail');
+  detail.style.display='block';
+  document.getElementById('stall-detail-name').textContent=s.name;
+  document.getElementById('stall-detail-info').innerHTML=`
+    <p><strong>Address:</strong><br>${s.addr}</p>
+    <p><strong>Phone:</strong><br>${s.cp}</p>
+    <p><strong>Distance:</strong> ${s.dist}</p>
+    <p><strong>Services:</strong><br>${s.services}</p>`;
+
+  setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+
+function closeStallDetail(){
+  document.getElementById('stall-detail').style.display='none';
+  document.querySelectorAll('.stall-card').forEach(c=>c.classList.remove('selected'));
+}
+
+function addActivity(title,detailHtml){
+  const list=document.getElementById('activities-list');
+  const card=document.createElement('div');
+  card.className='info-card';
+  card.innerHTML=`
+    <div class="card-icon">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 15 L80 35 L80 65 L50 85 L20 65 L20 35 Z" stroke="#000" stroke-width="4" fill="none"/>
+        <path d="M35 50 L50 35 L65 50 L50 65 Z" stroke="#000" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>${title}</h3>
+      <p>${detailHtml}</p>
+    </div>`;
+  list.prepend(card);
+}
+
+function showSendModal(){
+  document.getElementById('modal-title').textContent='Success!';
+  document.getElementById('modal-msg').textContent='Your organic waste delivery has been received. Our team will pick it up soon.';
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('show');
+}
+
+function startApp(){
+  const name=document.getElementById('splash-name').value.trim();
+  if(!name){
+    document.getElementById('splash-name').style.borderColor='#e53935';
+    return;
+  }
+  localStorage.setItem('komposkita_nama',name);
+  showHome();
+}
+
+function showHome(){
+  const nama=localStorage.getItem('komposkita_nama')||'';
+  const greeting=document.getElementById('greeting-text');
+  if(nama){
+    greeting.textContent='WELCOME BACK, '+nama.toUpperCase();
+  }else{
+    greeting.textContent='WELCOME TO';
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-home').classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector('[data-nav="home"]').classList.add('active');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const nama=localStorage.getItem('komposkita_nama');
+  if(nama){
+    showHome();
+  }else{
+    document.getElementById('page-splash').classList.add('active');
+  }
+  updatePrice();
+
+  document.getElementById('splash-name').addEventListener('keydown',e=>{
+    if(e.key==='Enter') startApp();
+  });
+
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.form-card')){
+      document.getElementById('stall-dropdown').classList.remove('show');
+    }
+  });
+});
+</script>
+</body>
+</html>
