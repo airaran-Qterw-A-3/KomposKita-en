@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -37,6 +37,7 @@ body{
 .page{display:none;padding-bottom:90px;min-height:100vh;}
 .page.active{display:block;}
 
+/* ===== HEADER ===== */
 .header{
   background:linear-gradient(180deg,#f5f0d0 0%,#e6eed1 100%);
   padding:24px 16px 16px;
@@ -54,6 +55,7 @@ body{
 .logo-img-wrap{display:flex;justify-content:center;margin-top:4px;}
 .logo-img{max-width:280px;width:100%;height:auto;}
 
+/* ===== CAROUSEL ===== */
 .carousel-section{
   padding:16px 16px 0;
   overflow:hidden;
@@ -117,6 +119,7 @@ body{
   content:'✓';color:#fff;font-size:16px;font-weight:bold;
 }
 
+/* ===== MENU GRID ===== */
 .menu-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -151,6 +154,7 @@ body{
   line-height:1.3;
 }
 
+/* ===== BOTTOM NAV ===== */
 .bottom-nav{
   position:fixed;
   bottom:0;left:50%;
@@ -179,6 +183,7 @@ body{
 .nav-item span{font-size:11px;font-weight:700;color:var(--text);}
 .nav-item.active span{color:var(--green1);}
 
+/* ===== PAGE HEADER (sub pages) ===== */
 .page-header{
   background:linear-gradient(180deg,#f5f0d0 0%,#e6eed1 100%);
   padding:16px 16px 20px;
@@ -208,6 +213,7 @@ body{
   letter-spacing:0.5px;
 }
 
+/* ===== CARD LIST (sub pages) ===== */
 .card-list{
   padding:16px;
   display:flex;
@@ -245,6 +251,7 @@ body{
   color:var(--textsub);
 }
 
+/* ===== KIRIM SAMPAH FORM ===== */
 .form-section{padding:16px;}
 .form-card{
   background:var(--card);
@@ -342,11 +349,12 @@ body{
 }
 .btn-kirim:active{transform:scale(0.95);}
 
+/* ===== MODAL ===== */
 .modal-overlay{
   display:none;
   position:fixed;inset:0;
   background:rgba(0,0,0,0.4);
-  z-index:200;
+  z-index:9999;
   align-items:center;
   justify-content:center;
   padding:24px;
@@ -359,6 +367,7 @@ body{
   max-width:340px;
   width:100%;
   text-align:center;
+  z-index:10000;
 }
 .modal h3{font-size:18px;font-weight:900;margin-bottom:8px;}
 .modal p{font-size:14px;color:var(--textsub);margin-bottom:16px;line-height:1.5;}
@@ -371,29 +380,31 @@ body{
   font-size:15px;
   font-weight:700;
   cursor:pointer;
+  pointer-events:auto;
 }
 .modal button:active{transform:scale(0.96);}
 
-.buy-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
-.buy-card:active{transform:scale(0.97);}
-.buy-card.selected{border-color:var(--green1);}
+/* ===== BELI KOMPOS ===== */
+.beli-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.beli-card:active{transform:scale(0.97);}
+.beli-card.selected{border-color:var(--green1);}
 
 .slider-labels{display:flex;justify-content:space-between;margin-bottom:8px;}
 .slider-labels span{font-size:12px;color:var(--textsub);font-weight:600;}
 
-.buy-slider{
+.beli-slider{
   -webkit-appearance:none;appearance:none;
   width:100%;height:12px;border-radius:8px;
   background:linear-gradient(to right,var(--green1) 0%,var(--green1) var(--val,0%),var(--card2) var(--val,0%),var(--card2) 100%);
   outline:none;
 }
-.buy-slider::-webkit-slider-thumb{
+.beli-slider::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;
   width:28px;height:28px;border-radius:50%;
   background:var(--green1);border:3px solid #fff;
   box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;
 }
-.buy-slider::-moz-range-thumb{
+.beli-slider::-moz-range-thumb{
   width:28px;height:28px;border-radius:50%;
   background:var(--green1);border:3px solid #fff;
   box-shadow:0 2px 6px rgba(0,0,0,0.2);cursor:pointer;
@@ -406,42 +417,57 @@ body{
 }
 .ringkasan-box p{font-size:14px;color:var(--text);font-weight:600;line-height:1.6;}
 
-.btn-buy{
+.btn-beli{
   width:100%;padding:14px;border:none;border-radius:16px;
   background:var(--green1);color:#fff;font-size:16px;font-weight:900;
   cursor:pointer;transition:transform 0.2s;margin-top:8px;
 }
-.btn-buy:active{transform:scale(0.96);}
+.btn-beli:active{transform:scale(0.96);}
 
-.stall-dropdown{
+/* ===== LAPAK DROPDOWN ===== */
+.lapak-dropdown{
   position:absolute;left:16px;right:16px;
   background:#fff;border-radius:12px;
   box-shadow:0 4px 16px rgba(0,0,0,0.15);
   z-index:50;display:none;overflow:hidden;
   max-height:200px;overflow-y:auto;
 }
-.stall-dropdown.show{display:block;}
-.stall-dropdown-item{
+.lapak-dropdown.show{display:block;}
+.lapak-dropdown-item{
   padding:12px 16px;cursor:pointer;
   font-size:14px;font-weight:600;color:var(--text);
   border-bottom:1px solid #eee;
 }
-.stall-dropdown-item:last-child{border-bottom:none;}
-.stall-dropdown-item:active{background:var(--card2);}
-.stall-dropdown-item .stall-dist{font-size:12px;color:var(--textsub);font-weight:400;}
+.lapak-dropdown-item:last-child{border-bottom:none;}
+.lapak-dropdown-item:active{background:var(--card2);}
+.lapak-dropdown-item .lapak-dist{font-size:12px;color:var(--textsub);font-weight:400;}
 
-.stall-info{margin-top:10px;}
-.stall-info p{font-size:13px;color:var(--textsub);line-height:1.6;font-weight:600;margin-bottom:6px;}
-.stall-info strong{color:var(--text);}
+/* ===== LAPAK DETAIL ===== */
+.lapak-info{margin-top:10px;}
+.lapak-info p{font-size:13px;color:var(--textsub);line-height:1.6;font-weight:600;margin-bottom:6px;}
+.lapak-info strong{color:var(--text);}
 
+/* ===== TUKAR CARD ===== */
+.tukar-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.tukar-card:active{transform:scale(0.97);}
+.tukar-card.selected{border-color:var(--green1);}
+
+/* ===== EXCHANGE CARD ===== */
 .exchange-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
 .exchange-card:active{transform:scale(0.97);}
 .exchange-card.selected{border-color:var(--green1);}
 
-.stall-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
-.stall-card:active{transform:scale(0.97);}
-.stall-card.selected{border-color:var(--green1);}
+/* ===== EXCHANGE PRODUCT CARD ===== */
+.exchange-product-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.exchange-product-card:active{transform:scale(0.97);}
+.exchange-product-card.selected{border-color:var(--green1);}
 
+/* ===== LAPAK CARD ===== */
+.lapak-card{cursor:pointer;transition:transform 0.2s,border-color 0.2s;border:3px solid transparent;}
+.lapak-card:active{transform:scale(0.97);}
+.lapak-card.selected{border-color:var(--green1);}
+
+/* ===== SPLASH PAGE ===== */
 .splash-wrap{
   min-height:100vh;display:flex;flex-direction:column;
   align-items:center;justify-content:center;
@@ -482,23 +508,25 @@ body{
 </head>
 <body>
 
+<!-- ===== SPLASH / WELCOME ===== -->
 <div class="page active" id="page-splash">
   <div class="splash-wrap">
     <div class="splash-logo">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" class="splash-logo-img">
     </div>
-    <div class="splash-tagline">Start managing your organic waste</div>
+    <div class="splash-tagline">Mulai kelola sampah organikmu</div>
     <div class="splash-form">
-      <label class="splash-label">Enter your name to start</label>
-      <input type="text" id="splash-name" class="splash-input" placeholder="Your name..." maxlength="20" autofocus>
-      <button class="splash-btn" onclick="startApp()">Start</button>
+      <label class="splash-label">Masukkan namamu untuk memulai</label>
+      <input type="text" id="splash-name" class="splash-input" placeholder="Nama kamu..." maxlength="20" autofocus>
+      <button class="splash-btn" onclick="mulaiAplikasi()">Mulai</button>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-home">
+<!-- ===== BERANDA ===== -->
+<div class="page" id="page-beranda">
   <div class="header">
-    <h1 id="greeting-text">WELCOME TO</h1>
+    <h1 id="greeting-text">HALO SELAMAT DATANG DI</h1>
     <div class="logo-img-wrap">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" class="logo-img">
     </div>
@@ -507,26 +535,18 @@ body{
   <div class="carousel-section">
     <div class="carousel-track">
       <div class="carousel-card">
-        <div class="ingat">Remember!</div>
-        <p>Have you separated your kitchen waste today?</p>
+        <div class="ingat">Ingat!</div>
+        <p>Apakah kamu sudah memisahkan sampah dapur mu hari ini?</p>
         <div class="sudah-row">
-          <span>Done</span>
+          <span>Sudah</span>
           <div class="checkbox-custom" onclick="toggleCheck(this)"></div>
         </div>
-      </div>
-      <div class="carousel-card">
-        <div class="ingat" style="color:var(--green1);">Good News!</div>
-        <p>A new KomposKita stall has opened near you! Visit now and exchange your organic waste.</p>
-      </div>
-      <div class="carousel-card">
-        <div class="ingat" style="color:var(--green1);">Delivery Successful!</div>
-        <p>Your organic waste has been successfully sent. Thank you for contributing to the environment!</p>
       </div>
     </div>
   </div>
 
   <div class="menu-grid">
-    <div class="menu-item" onclick="navigateTo('page-stalls')">
+    <div class="menu-item" onclick="navigateTo('page-lapak')">
       <div class="icon-wrap">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="28" y="40" width="44" height="48" rx="4" fill="#000"/>
@@ -539,42 +559,9 @@ body{
           <path d="M36 72 C36 72 38 66 44 66 C50 66 50 72 50 72" stroke="#fff" stroke-width="1.5" fill="none"/>
         </svg>
       </div>
-      <div class="label">Nearest<br>KomposKita<br>Stalls</div>
+      <div class="label">Lapak<br>KomposKita<br>terdekat</div>
     </div>
-    <div class="menu-item" onclick="navigateTo('page-exchange')">
-      <div class="icon-wrap">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="25" y="40" width="50" height="42" rx="6" fill="#000"/>
-          <rect x="30" y="36" width="40" height="6" rx="3" fill="#000"/>
-          <ellipse cx="50" cy="38" rx="18" ry="4" fill="#000"/>
-          <circle cx="38" cy="30" r="4" fill="#000"/>
-          <circle cx="50" cy="26" r="5" fill="#000"/>
-          <circle cx="62" cy="30" r="4" fill="#000"/>
-          <path d="M46 22 C48 18 52 18 54 22" stroke="#000" stroke-width="2" fill="none"/>
-          <path d="M50 26v-4" stroke="#000" stroke-width="1.5"/>
-          <path d="M35 55 C35 48 42 44 50 44 C58 44 65 48 65 55 C65 62 58 66 50 66 C42 66 35 62 35 55Z" stroke="#fff" stroke-width="2" fill="none"/>
-          <path d="M42 52 C44 48 48 50 50 54 C52 50 56 48 58 52" stroke="#fff" stroke-width="1.5" fill="none"/>
-          <path d="M44 58 C46 56 50 58 50 58 C50 58 54 56 56 58" stroke="#fff" stroke-width="1.5" fill="none"/>
-        </svg>
-      </div>
-      <div class="label">Exchange<br>organic waste</div>
-    </div>
-    <div class="menu-item" onclick="navigateTo('page-buy')">
-      <div class="icon-wrap">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="25" y="42" width="50" height="40" rx="6" fill="#000"/>
-          <rect x="30" y="38" width="40" height="6" rx="3" fill="#000"/>
-          <ellipse cx="50" cy="40" rx="18" ry="4" fill="#000"/>
-          <path d="M50 38 C50 38 54 28 58 24" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M56 22 C60 18 66 22 62 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M35 58 C35 50 42 46 50 46 C58 46 65 50 65 58 C65 66 58 70 50 70 C42 70 35 66 35 58Z" stroke="#fff" stroke-width="2" fill="none"/>
-          <path d="M42 55 C44 51 48 53 50 57 C52 53 56 51 58 55" stroke="#fff" stroke-width="1.5" fill="none"/>
-          <path d="M44 62 C46 60 50 62 50 62 C50 62 54 60 56 62" stroke="#fff" stroke-width="1.5" fill="none"/>
-        </svg>
-      </div>
-      <div class="label">Buy Compost</div>
-    </div>
-    <div class="menu-item" onclick="navigateTo('page-send')">
+    <div class="menu-item" onclick="navigateTo('page-kirim')">
       <div class="icon-wrap">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="8" y="32" width="55" height="32" rx="4" fill="#000"/>
@@ -590,12 +577,13 @@ body{
           <path d="M26 44v12M18 50h16" stroke="#fff" stroke-width="1.5"/>
         </svg>
       </div>
-      <div class="label">Send organic<br>waste</div>
+      <div class="label">Kirim sampah<br>organik</div>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-activities">
+<!-- ===== AKTIVITASMU ===== -->
+<div class="page" id="page-aktivitas">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -608,13 +596,14 @@ body{
         <path d="M35 50h30" stroke="#000" stroke-width="2"/>
       </svg>
     </div>
-    <div class="page-title">YOUR ACTIVITIES</div>
+    <div class="page-title">AKTIVITASMU</div>
   </div>
-  <div class="card-list" id="activities-list">
+  <div class="card-list" id="aktivitas-list">
   </div>
 </div>
 
-<div class="page" id="page-buy">
+<!-- ===== BELI KOMPOS ===== -->
+<div class="page" id="page-beli">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -628,10 +617,10 @@ body{
         <path d="M58 24 C62 20 66 22 64 28" stroke="#000" stroke-width="2" fill="none"/>
       </svg>
     </div>
-    <div class="page-title">BUY COMPOST</div>
+    <div class="page-title">BELI KOMPOS</div>
   </div>
-  <div class="card-list" id="buy-list">
-    <div class="info-card buy-card" onclick="selectProduct('dry-compost')" data-product="dry-compost">
+  <div class="card-list" id="beli-list">
+    <div class="info-card beli-card" onclick="selectProduct('kompos-kering')" data-product="kompos-kering">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -641,11 +630,11 @@ body{
         </svg>
       </div>
       <div class="card-body">
-        <h3>Dry Compost</h3>
-        <p>IDR 5,000/kg – 2 kg green waste<br>From: KomposKita Goalpara</p>
+        <h3>Kompos Kering</h3>
+        <p>Rp.5.000/kg – 2 kg limbah hijau<br>Asal: KomposKita Goalpara</p>
       </div>
     </div>
-    <div class="info-card buy-card" onclick="selectProduct('poc')" data-product="poc">
+    <div class="info-card beli-card" onclick="selectProduct('poc')" data-product="poc">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -655,46 +644,47 @@ body{
         </svg>
       </div>
       <div class="card-body">
-        <h3>Liquid Organic Fertilizer (POC)</h3>
-        <p>IDR 20,000/L – 2 kg green waste<br>From: KomposKita Goalpara</p>
+        <h3>Pupuk Organik Cair (POC)</h3>
+        <p>Rp.20.000/L – 2 kg limbah hijau<br>Asal: KomposKita Goalpara</p>
       </div>
     </div>
   </div>
 
   <div class="purchase-form" id="purchase-form" style="display:none;padding:0 16px 16px;">
     <div class="form-card">
-      <h3 id="purchase-title">Dry Compost</h3>
-      <div class="sub" id="purchase-sub">Select the amount you want to buy</div>
+      <h3 id="purchase-title">Kompos Kering</h3>
+      <div class="sub" id="purchase-sub">Pilih jumlah yang ingin dibeli</div>
 
       <div class="form-group">
-        <label>Amount</label>
-        <input type="number" id="buy-amount" value="1" min="0.5" step="0.5" oninput="updatePrice()">
+        <label>Jumlah</label>
+        <input type="number" id="beli-jumlah" value="1" min="0.5" step="0.5" oninput="updateHarga()">
       </div>
 
       <div class="form-group">
-        <label>Payment Method</label>
+        <label>Metode Pembayaran</label>
         <div class="slider-labels">
-          <span>Full cash</span>
-          <span>Mixed</span>
-          <span>Full waste</span>
+          <span>Uang penuh</span>
+          <span>Campuran</span>
+          <span>Limbah penuh</span>
         </div>
-        <input type="range" id="buy-slider" min="0" max="100" value="0" oninput="updatePrice()" class="buy-slider">
-        <div class="slider-desc" id="slider-desc">Pay entirely with cash</div>
+        <input type="range" id="beli-slider" min="0" max="100" value="0" oninput="updateHarga()" class="beli-slider">
+        <div class="slider-desc" id="slider-desc">Bayar sepenuhnya dengan uang</div>
       </div>
 
       <div class="form-group">
-        <label>Payment Summary</label>
+        <label>Ringkasan Pembayaran</label>
         <div class="ringkasan-box" id="ringkasan-box">
-          <p id="ringkasan-text">Pay: IDR 5,000</p>
+          <p id="ringkasan-text">Bayar: Rp5.000</p>
         </div>
       </div>
 
-      <button class="btn-buy" onclick="buyCompost()">Buy</button>
+      <button class="btn-beli" onclick="beliKompos()">Beli</button>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-send">
+<!-- ===== KIRIM SAMPAH ===== -->
+<div class="page" id="page-kirim">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -710,15 +700,215 @@ body{
         <text x="28" y="52" fill="#fff" font-size="16" font-weight="bold">♻</text>
       </svg>
     </div>
-    <div class="page-title">LET'S SEND YOUR ORGANIC WASTE!</div>
+    <div class="page-title">AYO KIRIM SAMPAH ORGANIK ANDA!</div>
   </div>
   <div class="form-section">
+    <div class="form-card" style="position:relative;">
+      <h3>Lapak KomposKita yang dituju:</h3>
+      <div class="form-group" style="margin-top:10px;position:relative;">
+        <input type="text" placeholder="Ketik nama lapak..." id="lapak-tujuan" oninput="filterLapak()" onfocus="filterLapak()" onchange="onSendStallSelected()" style="padding-right:40px;">
+        <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:12px;color:var(--textsub);">▼</span>
+      </div>
+      <div class="lapak-dropdown" id="lapak-dropdown"></div>
+    </div>
+
+    <div id="send-action-section" style="display:none;margin-top:14px;">
+      <div class="form-card">
+        <h3>Pilih layanan:</h3>
+        <div class="menu-grid" style="padding:0;">
+          <div class="menu-item" onclick="showSendAction('exchange')" style="min-height:90px;">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+                <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+                <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+                <circle cx="42" cy="28" r="3" fill="#000"/>
+                <circle cx="50" cy="25" r="3" fill="#000"/>
+                <circle cx="58" cy="28" r="3" fill="#000"/>
+              </svg>
+            </div>
+            <div class="label">Tukar Sampah<br>Organik</div>
+          </div>
+          <div class="menu-item" onclick="showSendAction('buy')" style="min-height:90px;">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="42" width="50" height="40" rx="6" fill="#000"/>
+                <rect x="30" y="38" width="40" height="6" rx="3" fill="#000"/>
+                <ellipse cx="50" cy="40" rx="18" ry="4" fill="#000"/>
+                <path d="M50 38 C50 38 54 28 58 24" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M56 22 C60 18 66 22 62 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M35 58 C35 50 42 46 50 46 C58 46 65 50 65 58 C65 66 58 70 50 70 C42 70 35 66 35 58Z" stroke="#fff" stroke-width="2" fill="none"/>
+                <path d="M42 55 C44 51 48 53 50 57 C52 53 56 51 58 55" stroke="#fff" stroke-width="1.5" fill="none"/>
+                <path d="M44 62 C46 60 50 62 50 62 C50 62 54 60 56 62" stroke="#fff" stroke-width="1.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="label">Beli Kompos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="send-exchange-form" style="display:none;margin-top:14px;">
+      <div class="form-card">
+        <h3>Tukar Sampah Organik</h3>
+        <div class="sub">Pilih jenis dan jumlah sampah yang ingin ditukar</div>
+
+        <div class="card-list" style="padding:0;margin-bottom:14px;">
+          <div class="info-card exchange-card" onclick="selectSendWaste('hijau')" data-waste="hijau">
+            <div class="card-icon">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+                <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+                <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+                <circle cx="42" cy="28" r="3" fill="#000"/>
+                <circle cx="50" cy="25" r="3" fill="#000"/>
+                <circle cx="58" cy="28" r="3" fill="#000"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Sampah Hijau</h3>
+              <p>Rp2.000/kg</p>
+            </div>
+          </div>
+          <div class="info-card exchange-card" onclick="selectSendWaste('coklat')" data-waste="coklat">
+            <div class="card-icon">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+                <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+                <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+                <circle cx="42" cy="28" r="3" fill="#000"/>
+                <circle cx="50" cy="25" r="3" fill="#000"/>
+                <circle cx="58" cy="28" r="3" fill="#000"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Sampah coklat (kering)</h3>
+              <p>Rp3.000/kg</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Jumlah (kg)</label>
+          <input type="number" id="send-tukar-jumlah" value="1" min="0.5" step="0.5" oninput="updateSendSummary()">
+        </div>
+
+        <div class="form-group">
+          <label>Tukar dengan</label>
+          <div class="slider-labels">
+            <span>Uang penuh</span>
+            <span>Campuran</span>
+            <span>Kompos/POC penuh</span>
+          </div>
+          <input type="range" id="send-tukar-slider" min="0" max="100" value="0" oninput="updateSendSummary()" class="beli-slider">
+          <div class="slider-desc" id="send-tukar-slider-desc">Tukar sepenuhnya dengan uang</div>
+        </div>
+
+        <div class="form-group" id="send-exchange-product-section" style="display:none;">
+          <label>Pilih jenis kompos/POC:</label>
+          <div class="card-list" style="padding:0;margin-bottom:14px;">
+            <div class="info-card exchange-product-card" onclick="selectSendExchangeProduct('kompos-kering')" data-product="kompos-kering">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                  <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                  <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                  <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Kompos Kering</h3>
+                <p>Rp5.000/kg</p>
+              </div>
+            </div>
+            <div class="info-card exchange-product-card" onclick="selectSendExchangeProduct('poc')" data-product="poc">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                  <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                  <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                  <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Pupuk Organik Cair (POC)</h3>
+                <p>Rp20.000/L</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="send-buy-form" style="display:none;margin-top:14px;">
+      <div class="form-card">
+        <h3>Beli Kompos</h3>
+        <div class="sub">Pilih produk dan jumlah yang ingin dibeli</div>
+
+        <div class="card-list" style="padding:0;margin-bottom:14px;">
+          <div class="info-card beli-card" onclick="selectSendProduct('kompos-kering')" data-product="kompos-kering">
+            <div class="card-icon">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Kompos Kering</h3>
+              <p>Rp.5.000/kg</p>
+            </div>
+          </div>
+          <div class="info-card beli-card" onclick="selectSendProduct('poc')" data-product="poc">
+            <div class="card-icon">
+              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Pupuk Organik Cair (POC)</h3>
+              <p>Rp.20.000/L</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="send-beli-jumlah-label">Jumlah</label>
+          <input type="number" id="send-beli-jumlah" value="1" min="0.5" step="0.5" oninput="updateSendSummary()">
+        </div>
+
+        <div class="form-group">
+          <label>Metode Pembayaran</label>
+          <div class="slider-labels">
+            <span>Uang penuh</span>
+            <span>Campuran</span>
+            <span>Limbah penuh</span>
+          </div>
+          <input type="range" id="send-beli-slider" min="0" max="100" value="0" oninput="updateSendSummary()" class="beli-slider">
+          <div class="slider-desc" id="send-beli-slider-desc">Bayar sepenuhnya dengan uang</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="send-summary" style="display:none;margin-top:14px;">
+      <div class="form-card">
+        <h3>Ringkasan Transaksi</h3>
+        <div class="ringkasan-box" id="send-ringkasan-box">
+          <p id="send-ringkasan-text"></p>
+        </div>
+      </div>
+    </div>
+
     <div class="form-card">
-      <h3>Choose your delivery vehicle</h3>
-      <div class="sub">Please note the recommendation</div>
+      <h3>Pilih kendaraan pengiriman Anda</h3>
+      <div class="sub">Tolong perhatikan rekomendasi</div>
       <div class="vehicle-grid">
-        <div class="vehicle-option selected" onclick="selectVehicle(this,'motorcycle')">
-          <div class="v-name">Motorcycle</div>
+        <div class="vehicle-option selected" onclick="selectVehicle(this,'motor')">
+          <div class="v-name">Motor</div>
           <div class="v-range">1-140 L</div>
           <svg viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="18" cy="38" r="8" fill="#000"/>
@@ -729,9 +919,9 @@ body{
             <path d="M30 20 L25 14 L35 14" stroke="#000" stroke-width="2.5" fill="none"/>
           </svg>
         </div>
-        <div class="vehicle-option" onclick="selectVehicle(this,'truck')">
-          <div class="v-name">Pick-up truck</div>
-          <div class="v-range">9K – 1.5M L</div>
+        <div class="vehicle-option" onclick="selectVehicle(this,'mobil')">
+          <div class="v-name">Mobil pick-up</div>
+          <div class="v-range">9rb – 1,5 jt L</div>
           <svg viewBox="0 0 80 50" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="5" y="15" width="50" height="22" rx="3" fill="#000"/>
             <rect x="55" y="22" width="20" height="15" rx="2" fill="#000"/>
@@ -746,31 +936,24 @@ body{
     </div>
 
     <div class="form-card">
-      <h3>Enter pickup address</h3>
+      <h3>Masukkan alamat penjemputan</h3>
       <div class="form-group" style="margin-top:10px;">
-        <input type="text" placeholder="" id="address">
+        <input type="text" placeholder="" id="alamat">
       </div>
-    </div>
-
-    <div class="form-card" style="position:relative;">
-      <h3>Target KomposKita stall:</h3>
-      <div class="form-group" style="margin-top:10px;">
-        <input type="text" placeholder="Type stall name..." id="stall-destination" oninput="filterStalls()" onfocus="filterStalls()">
-      </div>
-      <div class="stall-dropdown" id="stall-dropdown"></div>
     </div>
 
     <div style="padding:0 0 4px;">
-      <h3 style="font-size:16px;font-weight:900;">Shipping cost:</h3>
+      <h3 style="font-size:16px;font-weight:900;">Ongkos Kirim:</h3>
     </div>
     <div class="ongkos-row">
-      <div class="ongkos-display" id="shipping-display">-</div>
-      <button class="btn-kirim" onclick="sendWaste()">Send!</button>
+      <div class="ongkos-display" id="ongkos-display">-</div>
+      <button class="btn-kirim" onclick="kirimSampah()">Kirim!</button>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-stalls">
+<!-- ===== LAPAK TERDEKAT ===== -->
+<div class="page" id="page-lapak">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -784,10 +967,10 @@ body{
         <text x="35" y="76" fill="#fff" font-size="18" font-weight="bold">♻</text>
       </svg>
     </div>
-    <div class="page-title">NEAREST KOMPOSKITA STALLS</div>
+    <div class="page-title">LAPAK KOMPOSKITA TERDEKAT</div>
   </div>
-  <div class="card-list" id="stall-list">
-    <div class="info-card stall-card" onclick="showStallDetail('goalpara')" data-stall="goalpara">
+  <div class="card-list" id="lapak-list">
+    <div class="info-card lapak-card" onclick="showLapakDetail('goalpara')" data-lapak="goalpara">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="40" width="50" height="45" rx="4" fill="#000"/>
@@ -797,10 +980,10 @@ body{
       </div>
       <div class="card-body">
         <h3>Goalpara KomposKita</h3>
-        <p>1 km<br>Services: Exchange organic waste, buy compost, send organic waste</p>
+        <p>1 km<br>Layanan: Tukar sampah organik, beli kompos, kirim sampah organik</p>
       </div>
     </div>
-    <div class="info-card stall-card" onclick="showStallDetail('selabintana')" data-stall="selabintana">
+    <div class="info-card lapak-card" onclick="showLapakDetail('selabintana')" data-lapak="selabintana">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="40" width="50" height="45" rx="4" fill="#000"/>
@@ -810,21 +993,220 @@ body{
       </div>
       <div class="card-body">
         <h3>Selabintana KomposKita</h3>
-        <p>2 km<br>Services: Exchange organic waste, buy compost, send organic waste</p>
+        <p>2 km<br>Layanan: Tukar sampah organik, beli kompos, kirim sampah organik</p>
       </div>
     </div>
   </div>
 
-  <div class="stall-detail" id="stall-detail" style="display:none;padding:0 16px 16px;">
+  <div class="lapak-detail" id="lapak-detail" style="display:none;padding:0 16px 16px;">
     <div class="form-card">
-      <h3 id="stall-detail-name">Goalpara KomposKita</h3>
-      <div class="stall-info" id="stall-detail-info"></div>
-      <button class="btn-buy" onclick="closeStallDetail()" style="margin-top:12px;">Close</button>
+      <h3 id="lapak-detail-name">Goalpara KomposKita</h3>
+      <div class="lapak-info" id="lapak-detail-info"></div>
+
+      <div class="menu-grid" style="padding:0;margin-top:12px;">
+        <div class="menu-item" onclick="showStallAction('exchange')" style="min-height:100px;">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+              <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+              <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+              <circle cx="42" cy="28" r="3" fill="#000"/>
+              <circle cx="50" cy="25" r="3" fill="#000"/>
+              <circle cx="58" cy="28" r="3" fill="#000"/>
+            </svg>
+          </div>
+          <div class="label">Tukar Sampah<br>Organik</div>
+        </div>
+        <div class="menu-item" onclick="showStallAction('buy')" style="min-height:100px;">
+          <div class="icon-wrap">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="25" y="42" width="50" height="40" rx="6" fill="#000"/>
+              <rect x="30" y="38" width="40" height="6" rx="3" fill="#000"/>
+              <ellipse cx="50" cy="40" rx="18" ry="4" fill="#000"/>
+              <path d="M50 38 C50 38 54 28 58 24" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M56 22 C60 18 66 22 62 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M35 58 C35 50 42 46 50 46 C58 46 65 50 65 58 C65 66 58 70 50 70 C42 70 35 66 35 58Z" stroke="#fff" stroke-width="2" fill="none"/>
+              <path d="M42 55 C44 51 48 53 50 57 C52 53 56 51 58 55" stroke="#fff" stroke-width="1.5" fill="none"/>
+              <path d="M44 62 C46 60 50 62 50 62 C50 62 54 60 56 62" stroke="#fff" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <div class="label">Beli Kompos</div>
+        </div>
+      </div>
+
+      <div id="stall-exchange-form" style="display:none;margin-top:14px;">
+        <div class="form-card">
+          <h3 id="stall-exchange-title">Tukar Sampah Organik</h3>
+          <div class="sub" id="stall-exchange-sub">Pilih jenis dan jumlah sampah yang ingin ditukar</div>
+
+          <div class="card-list" style="padding:0;margin-bottom:14px;">
+            <div class="info-card exchange-card" onclick="selectStallWaste('hijau')" data-waste="hijau">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+                  <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+                  <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+                  <circle cx="42" cy="28" r="3" fill="#000"/>
+                  <circle cx="50" cy="25" r="3" fill="#000"/>
+                  <circle cx="58" cy="28" r="3" fill="#000"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Sampah Hijau</h3>
+                <p>Rp2.000/kg<br><span class="arrow">→</span> Harga lapak terdekat: KomposKita Goalpara</p>
+              </div>
+            </div>
+            <div class="info-card exchange-card" onclick="selectStallWaste('coklat')" data-waste="coklat">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
+                  <rect x="30" y="30" width="40" height="8" rx="3" fill="#000"/>
+                  <ellipse cx="50" cy="32" rx="16" ry="4" fill="#000"/>
+                  <circle cx="42" cy="28" r="3" fill="#000"/>
+                  <circle cx="50" cy="25" r="3" fill="#000"/>
+                  <circle cx="58" cy="28" r="3" fill="#000"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Sampah coklat (kering)</h3>
+                <p>Rp3.000/kg<br><span class="arrow">→</span> Harga lapak terdekat: KomposKita Goalpara</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Jumlah (kg)</label>
+            <input type="number" id="stall-tukar-jumlah" value="1" min="0.5" step="0.5" oninput="updateStallTukar()">
+          </div>
+
+          <div class="form-group">
+            <label>Tukar dengan</label>
+            <div class="slider-labels">
+              <span>Uang penuh</span>
+              <span>Campuran</span>
+              <span>Kompos/POC penuh</span>
+            </div>
+            <input type="range" id="stall-tukar-slider" min="0" max="100" value="0" oninput="updateStallTukar()" class="beli-slider">
+            <div class="slider-desc" id="stall-tukar-slider-desc">Tukar sepenuhnya dengan uang</div>
+          </div>
+
+          <div class="form-group" id="stall-exchange-product-section" style="display:none;">
+            <label>Pilih jenis kompos/POC:</label>
+            <div class="card-list" style="padding:0;margin-bottom:14px;">
+              <div class="info-card exchange-product-card" onclick="selectStallExchangeProduct('kompos-kering')" data-product="kompos-kering">
+                <div class="card-icon">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                    <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                    <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                    <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                  </svg>
+                </div>
+                <div class="card-body">
+                  <h3>Kompos Kering</h3>
+                  <p>Rp5.000/kg</p>
+                </div>
+              </div>
+              <div class="info-card exchange-product-card" onclick="selectStallExchangeProduct('poc')" data-product="poc">
+                <div class="card-icon">
+                  <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                    <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                    <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                    <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                  </svg>
+                </div>
+                <div class="card-body">
+                  <h3>Pupuk Organik Cair (POC)</h3>
+                  <p>Rp20.000/L</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Ringkasan Penukaran</label>
+            <div class="ringkasan-box" id="stall-tukar-ringkasan">
+              <p id="stall-tukar-ringkasan-text"></p>
+            </div>
+          </div>
+
+          <button class="btn-beli" onclick="showConfirmModal('exchange')">Tukar</button>
+          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);">Kembali</button>
+        </div>
+      </div>
+
+      <div id="stall-buy-form" style="display:none;margin-top:14px;">
+        <div class="form-card">
+          <h3 id="stall-buy-title">Beli Kompos</h3>
+          <div class="sub" id="stall-buy-sub">Pilih produk dan jumlah yang ingin dibeli</div>
+
+          <div class="card-list" style="padding:0;margin-bottom:14px;">
+            <div class="info-card beli-card" onclick="selectStallProduct('kompos-kering')" data-product="kompos-kering">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                  <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                  <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                  <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Kompos Kering</h3>
+                <p>Rp.5.000/kg – 2 kg limbah hijau<br>Asal: KomposKita Goalpara</p>
+              </div>
+            </div>
+            <div class="info-card beli-card" onclick="selectStallProduct('poc')" data-product="poc">
+              <div class="card-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
+                  <rect x="30" y="36" width="40" height="6" rx="2" fill="#000"/>
+                  <path d="M40 55 C40 48 60 48 60 55 C60 62 40 62 40 55Z" stroke="#fff" stroke-width="2" fill="none"/>
+                  <path d="M55 30 C60 22 68 26 64 32 L60 38" stroke="#000" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Pupuk Organik Cair (POC)</h3>
+                <p>Rp.20.000/L – 2 kg limbah hijau<br>Asal: KomposKita Goalpara</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label id="stall-beli-jumlah-label">Jumlah</label>
+            <input type="number" id="stall-beli-jumlah" value="1" min="0.5" step="0.5" oninput="updateStallBeli()">
+          </div>
+
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <div class="slider-labels">
+              <span>Uang penuh</span>
+              <span>Campuran</span>
+              <span>Limbah penuh</span>
+            </div>
+            <input type="range" id="stall-beli-slider" min="0" max="100" value="0" oninput="updateStallBeli()" class="beli-slider">
+            <div class="slider-desc" id="stall-beli-slider-desc">Bayar sepenuhnya dengan uang</div>
+          </div>
+
+          <div class="form-group">
+            <label>Ringkasan Pembayaran</label>
+            <div class="ringkasan-box" id="stall-beli-ringkasan">
+              <p id="stall-beli-ringkasan-text"></p>
+            </div>
+          </div>
+
+          <button class="btn-beli" onclick="showConfirmModal('buy')">Beli</button>
+          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);">Kembali</button>
+        </div>
+      </div>
+
+      <button class="btn-beli" onclick="closeLapakDetail()" style="margin-top:12px;background:var(--card2);" id="lapak-close-btn">Tutup</button>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-exchange">
+<!-- ===== TUKAR SAMPAH ===== -->
+<div class="page" id="page-tukar">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -839,10 +1221,10 @@ body{
         <circle cx="58" cy="28" r="3" fill="#000"/>
       </svg>
     </div>
-    <div class="page-title">EXCHANGE ORGANIC WASTE</div>
+    <div class="page-title">TUKAR SAMPAH ORGANIK</div>
   </div>
-  <div class="card-list" id="exchange-list">
-    <div class="info-card exchange-card" onclick="selectWaste('green')" data-waste="green">
+  <div class="card-list" id="tukar-list">
+    <div class="info-card tukar-card" onclick="selectSampah('hijau')" data-sampah="hijau">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
@@ -854,11 +1236,11 @@ body{
         </svg>
       </div>
       <div class="card-body">
-        <h3>Green Waste</h3>
-        <p>IDR 2,000/kg<br><span class="arrow">→</span> Nearest stall price: KomposKita Goalpara</p>
+        <h3>Sampah Hijau</h3>
+        <p>Rp2.000/kg<br><span class="arrow">→</span> Harga lapak terdekat: KomposKita Goalpara</p>
       </div>
     </div>
-    <div class="info-card exchange-card" onclick="selectWaste('brown')" data-waste="brown">
+    <div class="info-card tukar-card" onclick="selectSampah('coklat')" data-sampah="coklat">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="35" width="50" height="45" rx="6" fill="#000"/>
@@ -870,46 +1252,47 @@ body{
         </svg>
       </div>
       <div class="card-body">
-        <h3>Brown Waste (dry)</h3>
-        <p>IDR 3,000/kg<br><span class="arrow">→</span> Nearest stall price: KomposKita Goalpara</p>
+        <h3>Sampah coklat (kering)</h3>
+        <p>Rp3.000/kg<br><span class="arrow">→</span> Harga lapak terdekat: KomposKita Goalpara</p>
       </div>
     </div>
   </div>
 
-  <div class="exchange-form" id="exchange-form" style="display:none;padding:0 16px 16px;">
+  <div class="tukar-form" id="tukar-form" style="display:none;padding:0 16px 16px;">
     <div class="form-card">
-      <h3 id="exchange-title">Green Waste</h3>
-      <div class="sub" id="exchange-sub">Select how many kg you want to exchange</div>
+      <h3 id="tukar-title">Sampah Hijau</h3>
+      <div class="sub" id="tukar-sub">Pilih berapa kg sampah yang ingin ditukar</div>
 
       <div class="form-group">
-        <label>Amount (kg)</label>
-        <input type="number" id="exchange-amount" value="1" min="0.5" step="0.5" oninput="updateExchange()">
+        <label>Jumlah (kg)</label>
+        <input type="number" id="tukar-jumlah" value="1" min="0.5" step="0.5" oninput="updateTukar()">
       </div>
 
       <div class="form-group">
-        <label>Exchange with</label>
+        <label>Tukar dengan</label>
         <div class="slider-labels">
-          <span>Full cash</span>
-          <span>Mixed</span>
-          <span>Full compost/POC</span>
+          <span>Uang penuh</span>
+          <span>Campuran</span>
+          <span>Kompos/POC penuh</span>
         </div>
-        <input type="range" id="exchange-slider" min="0" max="100" value="0" oninput="updateExchange()" class="buy-slider">
-        <div class="slider-desc" id="exchange-slider-desc">Exchange entirely for cash</div>
+        <input type="range" id="tukar-slider" min="0" max="100" value="0" oninput="updateTukar()" class="beli-slider">
+        <div class="slider-desc" id="tukar-slider-desc">Tukar sepenuhnya dengan uang</div>
       </div>
 
       <div class="form-group">
-        <label>Exchange Summary</label>
-        <div class="ringkasan-box" id="exchange-ringkasan">
-          <p id="exchange-ringkasan-text"></p>
+        <label>Ringkasan Penukaran</label>
+        <div class="ringkasan-box" id="tukar-ringkasan">
+          <p id="tukar-ringkasan-text"></p>
         </div>
       </div>
 
-      <button class="btn-buy" onclick="exchangeWaste()">Exchange</button>
+      <button class="btn-beli" onclick="tukarSampah()">Tukar</button>
     </div>
   </div>
 </div>
 
-<div class="page" id="page-help">
+<!-- ===== BANTUAN ===== -->
+<div class="page" id="page-bantuan">
   <div class="page-header">
     <div class="logo-small">
       <img src="UI%20komposkita/Logo%20kompos%20kita.png" alt="KomposKita" style="max-width:140px;width:100%;height:auto;">
@@ -923,26 +1306,27 @@ body{
         <ellipse cx="62" cy="20" rx="6" ry="4" fill="#000" transform="rotate(20 62 20)"/>
       </svg>
     </div>
-    <div class="page-title">HELP</div>
+    <div class="page-title">BANTUAN</div>
   </div>
   <div class="card-list">
     <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
-      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">What is KomposKita?</h3>
-      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">KomposKita is a platform that connects people to exchange organic waste into compost, and to buy quality compost from the nearest stalls.</p>
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">Apa itu KomposKita?</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">KomposKita adalah platform yang menghubungkan masyarakat untuk menukarkan sampah organik menjadi kompos, serta membeli kompos berkualitas dari lapak terdekat.</p>
     </div>
     <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
-      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">How to exchange waste?</h3>
-      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Bring your organic waste to the nearest KomposKita stall. Our team will weigh it and provide compensation in cash or compost.</p>
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">Bagaimana cara menukar sampah?</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Bawa sampah organik Anda ke lapak KomposKita terdekat. Tim kami akan menimbang dan memberikan kompensasi berupa uang atau kompos.</p>
     </div>
     <div class="info-card" style="flex-direction:column;align-items:flex-start;gap:0;">
-      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">Contact Us</h3>
-      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Email: hello@komposkita.id<br>Phone: +62 812-3456-7890</p>
+      <h3 style="font-size:16px;font-weight:900;margin-bottom:8px;">Hubungi Kami</h3>
+      <p style="font-size:13px;color:var(--textsub);line-height:1.6;">Email: hello@komposkita.id<br>Telepon: +62 812-3456-7890</p>
     </div>
   </div>
 </div>
 
+<!-- ===== BOTTOM NAV ===== -->
 <div class="bottom-nav">
-  <div class="nav-item active" onclick="navTo('activities')" data-nav="activities">
+  <div class="nav-item active" onclick="navTo('aktivitas')" data-nav="aktivitas">
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M20 6 L33 28 H7 Z" stroke="#000" stroke-width="2.5" fill="none"/>
       <path d="M20 6 L12 20 H28 Z" stroke="#000" stroke-width="2" fill="none"/>
@@ -950,16 +1334,16 @@ body{
       <circle cx="20" cy="13" r="2" fill="#000"/>
       <path d="M20 15v4" stroke="#000" stroke-width="1.5"/>
     </svg>
-    <span>Activities</span>
+    <span>Aktivitasmu</span>
   </div>
-  <div class="nav-item" onclick="navTo('home')" data-nav="home">
+  <div class="nav-item" onclick="navTo('beranda')" data-nav="beranda">
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M5 22 L20 8 L35 22" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M8 20 V34 H16 V26 H24 V34 H32 V20" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <span>Home</span>
+    <span>Beranda</span>
   </div>
-  <div class="nav-item" onclick="navTo('help')" data-nav="help">
+  <div class="nav-item" onclick="navTo('bantuan')" data-nav="bantuan">
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M12 28 C12 28 14 20 20 20 C26 20 28 28 28 28" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
       <path d="M20 20 V12" stroke="#000" stroke-width="2" stroke-linecap="round"/>
@@ -968,50 +1352,66 @@ body{
       <path d="M26 16 C30 14 30 10 26 10" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M12 28 C12 30 14 32 20 32 C26 32 28 30 28 28" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
     </svg>
-    <span>Help</span>
+    <span>Bantuan</span>
   </div>
 </div>
 
+<!-- ===== CONFIRMATION MODAL ===== -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal">
+    <h3 id="confirm-title">Konfirmasi Transaksi</h3>
+    <p id="confirm-msg"></p>
+    <button onclick="confirmTransaction()" id="confirm-btn">Tukar</button>
+    <button onclick="closeConfirmModal()" style="background:var(--card2);color:var(--text);margin-top:8px;">Batal</button>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
 <div class="modal-overlay" id="modal">
   <div class="modal">
-    <h3 id="modal-title">Success!</h3>
-    <p id="modal-msg">Your green waste delivery has been received.</p>
-    <button onclick="closeModal()">Close</button>
+    <h3 id="modal-title">Berhasil!</h3>
+    <p id="modal-msg">Pengiriman sampah hijau Anda telah diterima.</p>
+    <button onclick="closeModal()">Tutup</button>
   </div>
 </div>
 
 <script>
-let currentPage='activities';
+let currentPage='aktivitas';
 const pageMap={
-  'activities':'page-activities',
-  'home':'page-home',
-  'help':'page-help'
+  'aktivitas':'page-aktivitas',
+  'beranda':'page-beranda',
+  'bantuan':'page-bantuan'
 };
 
 const produkData={
-  'dry-compost':{name:'Dry Compost',harga:5000,waste:2,unit:'kg',asal:'KomposKita Goalpara'},
-  'poc':{name:'Liquid Organic Fertilizer (POC)',harga:20000,waste:2,unit:'L',asal:'KomposKita Goalpara'}
+  'kompos-kering':{name:'Kompos Kering',harga:5000,waste:2,unit:'kg',asal:'KomposKita Goalpara'},
+  'poc':{name:'Pupuk Organik Cair (POC)',harga:20000,waste:2,unit:'L',asal:'KomposKita Goalpara'}
 };
 
-const stallData=[
-  {id:'goalpara',name:'Goalpara KomposKita',dist:'1 km',addr:'Jl. Raya Goalpara No. 45, Kec. Ciampea, Kab. Bogor',cp:'+62 812-9876-1234',services:'Exchange organic waste, Buy compost, Send organic waste'},
-  {id:'selabintana',name:'Selabintana KomposKita',dist:'2 km',addr:'Jl. Selabintana No. 12, Kec. Ciampea, Kab. Bogor',cp:'+62 813-4567-8901',services:'Exchange organic waste, Buy compost, Send organic waste'}
+const lapakData=[
+  {id:'goalpara',name:'Goalpara KomposKita',dist:'1 km',addr:'Jl. Raya Goalpara No. 45, Kec. Ciampea, Kab. Bogor',cp:'+62 812-9876-1234',layanan:'Tukar sampah organik, Beli kompos, Kirim sampah organik'},
+  {id:'selabintana',name:'Selabintana KomposKita',dist:'2 km',addr:'Jl. Selabintana No. 12, Kec. Ciampea, Kab. Bogor',cp:'+62 813-4567-8901',layanan:'Tukar sampah organik, Beli kompos, Kirim sampah organik'}
 ];
 
-const shippingRates={
-  'motorcycle':{1:2000,2:3000},
-  'truck':{1:3000,2:4000}
+const ongkirTarif={
+  'motor':{1:2000,2:3000},
+  'mobil':{1:3000,2:4000}
 };
 
-const wasteData={
-  'green':{name:'Green Waste',harga:2000,ratio:2},
-  'brown':{name:'Brown Waste (dry)',harga:3000,ratio:3}
+const sampahData={
+  'hijau':{name:'Sampah Hijau',harga:2000,rasio:2},
+  'coklat':{name:'Sampah Coklat (kering)',harga:3000,rasio:3}
 };
 
 let selectedProduct=null;
-let selectedWaste=null;
-let selectedVehicle='motorcycle';
-let selectedStall=null;
+let selectedSampah=null;
+let selectedVehicle='motor';
+let selectedLapak=null;
+let selectedSendAction=null;
+let selectedSendWaste=null;
+let selectedSendProduct=null;
+let selectedStallExchangeProduct=null;
+let selectedSendExchangeProduct=null;
 
 function navTo(nav){
   currentPage=nav;
@@ -1025,256 +1425,768 @@ function navigateTo(pageId){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(pageId).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  if(pageId==='page-buy') resetBuyForm();
-  if(pageId==='page-exchange') resetExchangeForm();
-  if(pageId==='page-send') resetSendForm();
+  if(pageId==='page-beli') resetBeliForm();
+  if(pageId==='page-tukar') resetTukarForm();
+  if(pageId==='page-kirim') resetKirimForm();
+  if(pageId==='page-lapak') closeLapakDetail();
 }
 
 function toggleCheck(el){
   el.classList.toggle('checked');
 }
 
+/* ===== KIRIM SAMPAH ===== */
 function selectVehicle(el,type){
   selectedVehicle=type;
   document.querySelectorAll('.vehicle-option').forEach(v=>v.classList.remove('selected'));
   el.classList.add('selected');
-  updateShipping();
+  updateOngkir();
 }
 
-function filterStalls(){
-  const val=document.getElementById('stall-destination').value.toLowerCase();
-  const dd=document.getElementById('stall-dropdown');
-  const filtered=stallData.filter(s=>s.name.toLowerCase().includes(val));
-  if(val.length===0||filtered.length===0){dd.classList.remove('show');return;}
-  dd.innerHTML=filtered.map(s=>`<div class="stall-dropdown-item" onclick="selectStall('${s.id}')">${s.name}<div class="stall-dist">${s.dist}</div></div>`).join('');
+function filterLapak(){
+  const val=document.getElementById('lapak-tujuan').value.toLowerCase();
+  const dd=document.getElementById('lapak-dropdown');
+  const filtered=lapakData.filter(l=>l.name.toLowerCase().includes(val));
+  if(filtered.length===0){dd.classList.remove('show');return;}
+  dd.innerHTML=filtered.map(l=>`<div class="lapak-dropdown-item" onclick="pilihLapak('${l.id}')">${l.name}<div class="lapak-dist">${l.dist}</div></div>`).join('');
   dd.classList.add('show');
 }
 
-function selectStall(id){
-  const s=stallData.find(x=>x.id===id);
-  selectedStall=s;
-  document.getElementById('stall-destination').value=s.name;
-  document.getElementById('stall-dropdown').classList.remove('show');
-  updateShipping();
+function pilihLapak(id){
+  const l=lapakData.find(x=>x.id===id);
+  selectedLapak=l;
+  document.getElementById('lapak-tujuan').value=l.name;
+  document.getElementById('lapak-dropdown').classList.remove('show');
+  updateOngkir();
+  document.getElementById('send-action-section').style.display='block';
+  selectedSendAction=null;
+  document.getElementById('send-exchange-form').style.display='none';
+  document.getElementById('send-buy-form').style.display='none';
+  document.getElementById('send-summary').style.display='none';
 }
 
-function updateShipping(){
-  if(!selectedStall)return;
-  const distNum=parseInt(selectedStall.dist);
-  const rate=shippingRates[selectedVehicle][distNum];
-  document.getElementById('shipping-display').textContent=rate?'IDR '+rate.toLocaleString('en-US'):'-';
+function updateOngkir(){
+  if(!selectedLapak)return;
+  const distNum=parseInt(selectedLapak.dist);
+  const tarif=ongkirTarif[selectedVehicle][distNum];
+  document.getElementById('ongkos-display').textContent=tarif?'Rp'+tarif.toLocaleString('id-ID'):'-';
 }
 
-function sendWaste(){
-  const address=document.getElementById('address').value.trim();
-  if(!selectedStall||!address){
-    document.getElementById('modal-title').textContent='Warning';
-    document.getElementById('modal-msg').textContent='Please fill in the pickup address and select the destination stall.';
+function onSendStallSelected(){
+  if(selectedLapak){
+    document.getElementById('send-action-section').style.display='block';
+  }
+}
+
+function showSendAction(action){
+  selectedSendAction=action;
+  document.getElementById('send-exchange-form').style.display='none';
+  document.getElementById('send-buy-form').style.display='none';
+  document.getElementById('send-summary').style.display='none';
+
+  if(action==='exchange'){
+    document.getElementById('send-exchange-form').style.display='block';
+    selectedSendWaste=null;
+    selectedSendExchangeProduct=null;
+    document.querySelectorAll('#send-exchange-form .exchange-card').forEach(c=>c.classList.remove('selected'));
+    document.getElementById('send-tukar-slider').value=0;
+    document.getElementById('send-tukar-slider').style.setProperty('--val','0%');
+    document.getElementById('send-tukar-jumlah').value=1;
+    updateSendSummary();
+    setTimeout(()=>document.getElementById('send-exchange-form').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  }else if(action==='buy'){
+    document.getElementById('send-buy-form').style.display='block';
+    selectedSendProduct=null;
+    document.querySelectorAll('#send-buy-form .beli-card').forEach(c=>c.classList.remove('selected'));
+    document.getElementById('send-beli-slider').value=0;
+    document.getElementById('send-beli-slider').style.setProperty('--val','0%');
+    document.getElementById('send-beli-jumlah').value=1;
+    updateSendSummary();
+    setTimeout(()=>document.getElementById('send-buy-form').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  }
+}
+
+function selectSendWaste(type){
+  selectedSendWaste=type;
+  selectedSendExchangeProduct=null;
+  document.querySelectorAll('#send-exchange-form .exchange-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#send-exchange-form [data-waste="${type}"]`);
+  if(card) card.classList.add('selected');
+  const slider=document.getElementById('send-tukar-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('send-tukar-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateSendSummary();
+}
+
+function selectSendExchangeProduct(product){
+  selectedSendExchangeProduct=product;
+  document.querySelectorAll('#send-exchange-form .exchange-product-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#send-exchange-form [data-product="${product}"]`);
+  if(card) card.classList.add('selected');
+  updateSendSummary();
+}
+
+function selectSendProduct(product){
+  selectedSendProduct=product;
+  document.querySelectorAll('#send-buy-form .beli-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#send-buy-form [data-product="${product}"]`);
+  if(card) card.classList.add('selected');
+  const slider=document.getElementById('send-beli-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('send-beli-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateSendSummary();
+}
+
+function updateSendSummary(){
+  const distNum=selectedLapak?parseInt(selectedLapak.dist):null;
+  const tarif=distNum?ongkirTarif[selectedVehicle][distNum]:0;
+  document.getElementById('ongkos-display').textContent=tarif?'Rp'+tarif.toLocaleString('id-ID'):'-';
+
+  let summary='';
+  if(selectedSendAction==='exchange' && selectedSendWaste){
+    const s=sampahData[selectedSendWaste];
+    const jumlah=parseFloat(document.getElementById('send-tukar-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('send-tukar-slider').value);
+    document.getElementById('send-tukar-slider').style.setProperty('--val',sliderVal+'%');
+    const uangPersen=(100-sliderVal)/100;
+    const komposPersen=sliderVal/100;
+    const totalHarga=s.harga*jumlah;
+    const bayarUang=Math.round(totalHarga*uangPersen);
+    const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
+
+    let desc='';
+    if(sliderVal===0) desc='Tukar sepenuhnya dengan uang';
+    else if(sliderVal===100) desc='Tukar sepenuhnya dengan kompos/POC';
+    else desc='Campuran: sebagian uang, sebagian kompos/POC';
+    document.getElementById('send-tukar-slider-desc').textContent=desc;
+
+    const productSection=document.getElementById('send-exchange-product-section');
+    if(productSection){
+      if(komposPersen>0){
+        productSection.style.display='block';
+        if(!selectedSendExchangeProduct){
+          const firstCard=document.querySelector('#send-exchange-form .exchange-product-card');
+          if(firstCard) firstCard.classList.add('selected');
+          selectedSendExchangeProduct='kompos-kering';
+        }
+      }else{
+        productSection.style.display='none';
+        selectedSendExchangeProduct=null;
+        document.querySelectorAll('#send-exchange-form .exchange-product-card').forEach(c=>c.classList.remove('selected'));
+      }
+    }
+
+    summary=`<strong>Yang Anda Dapat:</strong><br>`;
+    if(bayarUang>0) summary+=`Uang: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
+    if(komposDidapat>0){
+      const unit=selectedSendExchangeProduct==='poc'?'L':'kg';
+      const label=selectedSendExchangeProduct==='poc'?'POC':'Kompos Kering';
+      summary+=`${label}: ${komposDidapat} ${unit}<br>`;
+    }
+    summary+=`<br><strong>Ongkos kirim: Rp${tarif?tarif.toLocaleString('id-ID'):0}</strong>`;
+  }else if(selectedSendAction==='buy' && selectedSendProduct){
+    const p=produkData[selectedSendProduct];
+    const jumlah=parseFloat(document.getElementById('send-beli-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('send-beli-slider').value);
+    document.getElementById('send-beli-slider').style.setProperty('--val',sliderVal+'%');
+    const uangPersen=(100-sliderVal)/100;
+    const limbahPersen=sliderVal/100;
+    const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+    const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
+
+    let desc='';
+    if(sliderVal===0) desc='Bayar sepenuhnya dengan uang';
+    else if(sliderVal===100) desc='Bayar sepenuhnya dengan limbah hijau';
+    else desc='Campuran: bayar sebagian uang, sebagian limbah hijau';
+    document.getElementById('send-beli-slider-desc').textContent=desc;
+
+    const unitLabel=p.unit==='L'?'L limbah hijau':'kg limbah hijau';
+    const totalBayar=(tarif||0)+(bayarUang||0);
+    summary=`<strong>Yang Anda Bayar:</strong><br>`;
+    if(bayarUang>0) summary+=`Uang: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
+    if(bayarLimbah>0) summary+=`Limbah hijau: ${bayarLimbah} ${unitLabel}<br>`;
+    summary+=`Ongkos kirim: Rp${tarif?tarif.toLocaleString('id-ID'):0}<br>`;
+    summary+=`<strong>Total: Rp${totalBayar.toLocaleString('id-ID')}</strong>`;
+
+    const label=document.getElementById('send-beli-jumlah-label');
+    if(label){
+      const unit=p.unit==='L'?'(Liter)':'(kg)';
+      label.textContent=`Jumlah ${unit}`;
+    }
+  }
+
+  if(summary){
+    document.getElementById('send-summary').style.display='block';
+    document.getElementById('send-ringkasan-text').innerHTML=summary;
+  }else{
+    document.getElementById('send-summary').style.display='none';
+  }
+}
+
+function kirimSampah(){
+  const alamat=document.getElementById('alamat').value.trim();
+  if(!selectedLapak||!alamat){
+    document.getElementById('modal-title').textContent='Peringatan';
+    document.getElementById('modal-msg').textContent='Harap isi alamat penjemputan dan pilih lapak tujuan.';
     document.getElementById('modal').classList.add('show');
     return;
   }
-  const distNum=parseInt(selectedStall.dist);
-  const rate=shippingRates[selectedVehicle][distNum];
-  const vName=selectedVehicle==='motorcycle'?'Motorcycle':'Pick-up truck';
+  if(!selectedSendAction){
+    document.getElementById('modal-title').textContent='Peringatan';
+    document.getElementById('modal-msg').textContent='Harap pilih Tukar Sampah atau Beli Kompos.';
+    document.getElementById('modal').classList.add('show');
+    return;
+  }
 
-  let detail=`Vehicle: ${vName}<br>Address: ${address}<br>Destination stall: ${selectedStall.name}<br>Distance: ${selectedStall.dist}`;
-  if(rate) detail+=`<br>Shipping cost: IDR ${rate.toLocaleString('en-US')}`;
+  const distNum=parseInt(selectedLapak.dist);
+  const tarif=ongkirTarif[selectedVehicle][distNum];
+  const vName=selectedVehicle==='motor'?'Motor':'Mobil pick-up';
 
-  addActivity('Waste Delivery',detail);
-  resetSendForm();
-  navTo('home');
+  let msg=`Kendaraan: ${vName}<br>Alamat: ${alamat}<br>Lapak: ${selectedLapak.name}<br>Jarak: ${selectedLapak.dist}`;
+  if(tarif) msg+=`<br>Ongkos: Rp${tarif.toLocaleString('id-ID')}`;
+
+  if(selectedSendAction==='exchange' && selectedSendWaste){
+    const s=sampahData[selectedSendWaste];
+    const jumlah=parseFloat(document.getElementById('send-tukar-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('send-tukar-slider').value);
+    const uangPersen=(100-sliderVal)/100;
+    const komposPersen=sliderVal/100;
+    const totalHarga=s.harga*jumlah;
+    const bayarUang=Math.round(totalHarga*uangPersen);
+    const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
+
+    let metode='';
+    if(sliderVal===0) metode='Uang penuh';
+    else if(sliderVal===100) metode='Kompos/POC penuh';
+    else metode='Campuran';
+
+    msg+=`<br><br><strong>Penukaran Limbah</strong><br>Jenis: ${s.name}<br>Berat: ${jumlah} kg<br>Metode: ${metode}`;
+    if(bayarUang>0) msg+=`<br>Dapat uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(komposDidapat>0){
+      const unit=selectedSendExchangeProduct==='poc'?'L':'kg';
+      const label=selectedSendExchangeProduct==='poc'?'POC':'Kompos Kering';
+      msg+=`<br>Dapat ${label}: ${komposDidapat} ${unit}`;
+    }
+    msg+=`<br><br><strong>Total yang harus dibayar: Rp${tarif?tarif.toLocaleString('id-ID'):0}</strong>`;
+  }else if(selectedSendAction==='buy' && selectedSendProduct){
+    const p=produkData[selectedSendProduct];
+    const jumlah=parseFloat(document.getElementById('send-beli-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('send-beli-slider').value);
+    const uangPersen=(100-sliderVal)/100;
+    const limbahPersen=sliderVal/100;
+    const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+    const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
+
+    let metode='';
+    if(sliderVal===0) metode='Langsung';
+    else if(sliderVal===100) metode='Tukar limbah';
+    else metode='Campuran';
+
+    msg+=`<br><br><strong>Pembelian Kompos</strong><br>Produk: ${p.name}<br>Jumlah: ${jumlah} ${p.unit}<br>Metode: ${metode}`;
+    if(bayarUang>0) msg+=`<br>Bayar uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(bayarLimbah>0) msg+=`<br>Bayar limbah: ${bayarLimbah} kg limbah hijau`;
+    const totalBayar=(tarif||0)+(bayarUang||0);
+    msg+=`<br><br><strong>Total yang harus dibayar: Rp${totalBayar.toLocaleString('id-ID')}</strong>`;
+  }
+
+  pendingTransaction={type:'Pengiriman Sampah',detail:msg};
+  document.getElementById('confirm-title').textContent='Konfirmasi Transaksi';
+  document.getElementById('confirm-msg').innerHTML=msg;
+  document.getElementById('confirm-btn').textContent='Kirim';
+  document.getElementById('confirm-modal').classList.add('show');
 }
 
-function resetSendForm(){
-  selectedStall=null;
-  document.getElementById('address').value='';
-  document.getElementById('stall-destination').value='';
-  document.getElementById('shipping-display').textContent='-';
-  document.getElementById('stall-dropdown').classList.remove('show');
+function confirmTransaction(){
+  try{
+    if(!pendingTransaction)return;
+    addAktivitas(pendingTransaction.type,pendingTransaction.detail);
+    pendingTransaction=null;
+  }catch(e){console.error('confirmTransaction error',e);}
+  closeConfirmModal();
+  closeLapakDetail();
+  resetKirimForm();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const beranda=document.getElementById('page-beranda');
+  if(beranda) beranda.classList.add('active');
+  currentPage='beranda';
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const navHome=document.querySelector('[data-nav="beranda"]');
+  if(navHome) navHome.classList.add('active');
 }
 
+function closeConfirmModal(){
+  try{
+    const modal=document.getElementById('confirm-modal');
+    if(modal) modal.classList.remove('show');
+  }catch(e){console.error('closeConfirmModal error',e);}
+  pendingTransaction=null;
+}
+
+function resetKirimForm(){
+  selectedLapak=null;
+  selectedSendAction=null;
+  selectedSendWaste=null;
+  selectedSendProduct=null;
+  selectedSendExchangeProduct=null;
+  const alamat=document.getElementById('alamat');
+  const lapakTujuan=document.getElementById('lapak-tujuan');
+  const ongkosDisplay=document.getElementById('ongkos-display');
+  const lapakDropdown=document.getElementById('lapak-dropdown');
+  const sendActionSection=document.getElementById('send-action-section');
+  const sendExchangeForm=document.getElementById('send-exchange-form');
+  const sendBuyForm=document.getElementById('send-buy-form');
+  const sendSummary=document.getElementById('send-summary');
+  if(alamat) alamat.value='';
+  if(lapakTujuan) lapakTujuan.value='';
+  if(ongkosDisplay) ongkosDisplay.textContent='-';
+  if(lapakDropdown) lapakDropdown.classList.remove('show');
+  if(sendActionSection) sendActionSection.style.display='none';
+  if(sendExchangeForm) sendExchangeForm.style.display='none';
+  if(sendBuyForm) sendBuyForm.style.display='none';
+  if(sendSummary) sendSummary.style.display='none';
+}
+
+/* ===== BELI KOMPOS ===== */
 function selectProduct(product){
   selectedProduct=product;
-  document.querySelectorAll('.buy-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelector(`[data-product="${product}"]`).classList.add('selected');
+  document.querySelectorAll('.beli-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`[data-product="${product}"]`);
+  if(card) card.classList.add('selected');
 
   const form=document.getElementById('purchase-form');
-  form.style.display='block';
-  document.getElementById('purchase-title').textContent=produkData[product].name;
-  document.getElementById('purchase-sub').textContent='Select the amount you want to buy';
+  if(form) form.style.display='block';
+  const title=document.getElementById('purchase-title');
+  if(title) title.textContent=produkData[product].name;
+  const sub=document.getElementById('purchase-sub');
+  if(sub) sub.textContent='Pilih jumlah yang ingin dibeli';
 
-  const slider=document.getElementById('buy-slider');
-  slider.value=0;
-  slider.style.setProperty('--val','0%');
-  document.getElementById('buy-amount').value=1;
-  updatePrice();
+  const slider=document.getElementById('beli-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('beli-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateHarga();
 
-  setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  if(form) setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
 
-function updatePrice(){
+function updateHarga(){
   if(!selectedProduct)return;
   const p=produkData[selectedProduct];
-  const amount=parseFloat(document.getElementById('buy-amount').value)||0;
-  const sliderVal=parseInt(document.getElementById('buy-slider').value);
+  const jumlah=parseFloat(document.getElementById('beli-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('beli-slider').value);
 
-  document.getElementById('buy-slider').style.setProperty('--val',sliderVal+'%');
+  document.getElementById('beli-slider').style.setProperty('--val',sliderVal+'%');
 
-  const cashPercent=(100-sliderVal)/100;
-  const wastePercent=sliderVal/100;
+  const uangPersen=(100-sliderVal)/100;
+  const limbahPersen=sliderVal/100;
 
-  const payCash=Math.round(p.harga*amount*cashPercent);
-  const payWaste=(p.waste*amount*wastePercent).toFixed(1);
+  const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+  const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
 
   let desc='';
-  if(sliderVal===0) desc='Pay entirely with cash';
-  else if(sliderVal===100) desc='Pay entirely with green waste';
-  else desc='Mixed: pay partly cash, partly green waste';
+  if(sliderVal===0) desc='Bayar sepenuhnya dengan uang';
+  else if(sliderVal===100) desc='Bayar sepenuhnya dengan limbah hijau';
+  else desc='Campuran: bayar sebagian uang, sebagian limbah hijau';
   document.getElementById('slider-desc').textContent=desc;
 
-  let summary='';
-  if(payCash>0) summary+=`Cash: IDR ${payCash.toLocaleString('en-US')}`;
-  if(payWaste>0){if(summary) summary+='<br>';summary+=`Waste: ${payWaste} kg green waste`;}
-  if(!summary) summary='Pay: IDR 0';
-  document.getElementById('ringkasan-text').innerHTML=summary;
+  let ringkasan='';
+  if(bayarUang>0) ringkasan+=`Bayar uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarLimbah>0){if(ringkasan) ringkasan+='<br>';ringkasan+=`Bayar limbah: ${bayarLimbah} kg limbah hijau`;}
+  if(!ringkasan) ringkasan='Bayar: Rp0';
+  document.getElementById('ringkasan-text').innerHTML=ringkasan;
 }
 
-function resetBuyForm(){
+function resetBeliForm(){
   selectedProduct=null;
-  document.querySelectorAll('.buy-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelectorAll('.beli-card').forEach(c=>c.classList.remove('selected'));
   document.getElementById('purchase-form').style.display='none';
 }
 
-function buyCompost(){
+function beliKompos(){
   if(!selectedProduct)return;
   const p=produkData[selectedProduct];
-  const amount=parseFloat(document.getElementById('buy-amount').value)||0;
-  const sliderVal=parseInt(document.getElementById('buy-slider').value);
+  const jumlah=parseFloat(document.getElementById('beli-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('beli-slider').value);
 
-  const cashPercent=(100-sliderVal)/100;
-  const wastePercent=sliderVal/100;
+  const uangPersen=(100-sliderVal)/100;
+  const limbahPersen=sliderVal/100;
 
-  const payCash=Math.round(p.harga*amount*cashPercent);
-  const payWaste=(p.waste*amount*wastePercent).toFixed(1);
+  const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+  const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
 
-  let method='';
-  if(sliderVal===0) method='Direct';
-  else if(sliderVal===100) method='Waste exchange';
-  else method='Mixed';
+  let metode='';
+  if(sliderVal===0) metode='Langsung';
+  else if(sliderVal===100) metode='Tukar limbah';
+  else metode='Campuran';
 
-  let detail=`${p.name}: ${amount} ${p.unit}<br>Stall: ${p.asal}<br>Method: ${method}`;
-  if(payCash>0) detail+=`<br>Cash: IDR ${payCash.toLocaleString('en-US')}`;
-  if(payWaste>0) detail+=`<br>Waste: ${payWaste} kg green waste`;
+  let detail=`${p.name}: ${jumlah} ${p.unit}<br>Lapak: ${p.asal}<br>Metode: ${metode}`;
+  if(bayarUang>0) detail+=`<br>Bayar uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarLimbah>0) detail+=`<br>Bayar limbah: ${bayarLimbah} kg limbah hijau`;
 
-  addActivity('Compost Purchase',detail);
-  resetBuyForm();
-  navTo('home');
+  addAktivitas('Pembelian Kompos',detail);
+  resetBeliForm();
+  navTo('beranda');
 }
 
-function selectWaste(type){
-  selectedWaste=type;
-  document.querySelectorAll('.exchange-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelector(`[data-waste="${type}"]`).classList.add('selected');
+/* ===== TUKAR SAMPAH ===== */
+function selectSampah(type){
+  selectedSampah=type;
+  document.querySelectorAll('.tukar-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`[data-sampah="${type}"]`);
+  if(card) card.classList.add('selected');
 
-  const form=document.getElementById('exchange-form');
-  form.style.display='block';
-  document.getElementById('exchange-title').textContent=wasteData[type].name;
-  document.getElementById('exchange-sub').textContent='Select how many kg you want to exchange';
+  const form=document.getElementById('tukar-form');
+  if(form) form.style.display='block';
+  const title=document.getElementById('tukar-title');
+  if(title) title.textContent=sampahData[type].name;
+  const sub=document.getElementById('tukar-sub');
+  if(sub) sub.textContent='Pilih berapa kg sampah yang ingin ditukar';
 
-  const slider=document.getElementById('exchange-slider');
-  slider.value=0;
-  slider.style.setProperty('--val','0%');
-  document.getElementById('exchange-amount').value=1;
-  updateExchange();
+  const slider=document.getElementById('tukar-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('tukar-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateTukar();
 
-  setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  if(form) setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
 
-function updateExchange(){
-  if(!selectedWaste)return;
-  const w=wasteData[selectedWaste];
-  const amount=parseFloat(document.getElementById('exchange-amount').value)||0;
-  const sliderVal=parseInt(document.getElementById('exchange-slider').value);
+function updateTukar(){
+  if(!selectedSampah)return;
+  const s=sampahData[selectedSampah];
+  const jumlah=parseFloat(document.getElementById('tukar-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('tukar-slider').value);
 
-  document.getElementById('exchange-slider').style.setProperty('--val',sliderVal+'%');
+  document.getElementById('tukar-slider').style.setProperty('--val',sliderVal+'%');
 
-  const cashPercent=(100-sliderVal)/100;
-  const komposPercent=sliderVal/100;
+  const uangPersen=(100-sliderVal)/100;
+  const komposPersen=sliderVal/100;
 
-  const totalValue=w.harga*amount;
-  const getCash=Math.round(totalValue*cashPercent);
-  const getKompos=(amount/w.ratio*komposPercent).toFixed(1);
+  const totalHarga=s.harga*jumlah;
+  const bayarUang=Math.round(totalHarga*uangPersen);
+  const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
 
   let desc='';
-  if(sliderVal===0) desc='Exchange entirely for cash';
-  else if(sliderVal===100) desc='Exchange entirely for compost/POC';
-  else desc='Mixed: partly cash, partly compost/POC';
-  document.getElementById('exchange-slider-desc').textContent=desc;
+  if(sliderVal===0) desc='Tukar sepenuhnya dengan uang';
+  else if(sliderVal===100) desc=`Tukar sepenuhnya dengan kompos/POC`;
+  else desc='Campuran: sebagian uang, sebagian kompos/POC';
+  document.getElementById('tukar-slider-desc').textContent=desc;
 
-  let summary=`Total value: IDR ${totalValue.toLocaleString('en-US')}<br>`;
-  if(getCash>0) summary+=`Cash: IDR ${getCash.toLocaleString('en-US')}<br>`;
-  if(getKompos>0) summary+=`Compost/POC: ${getKompos} kg/L`;
-  document.getElementById('exchange-ringkasan-text').innerHTML=summary;
+  let ringkasan=`Total nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>`;
+  if(bayarUang>0) ringkasan+=`Dapat uang: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
+  if(komposDidapat>0) ringkasan+=`Dapat kompos/POC: ${komposDidapat} kg/L`;
+  document.getElementById('tukar-ringkasan-text').innerHTML=ringkasan;
 }
 
-function resetExchangeForm(){
-  selectedWaste=null;
-  document.querySelectorAll('.exchange-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('exchange-form').style.display='none';
+function resetTukarForm(){
+  selectedSampah=null;
+  document.querySelectorAll('.tukar-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('tukar-form').style.display='none';
 }
 
-function exchangeWaste(){
-  if(!selectedWaste)return;
-  const w=wasteData[selectedWaste];
-  const amount=parseFloat(document.getElementById('exchange-amount').value)||0;
-  const sliderVal=parseInt(document.getElementById('exchange-slider').value);
+function tukarSampah(){
+  if(!selectedSampah)return;
+  const s=sampahData[selectedSampah];
+  const jumlah=parseFloat(document.getElementById('tukar-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('tukar-slider').value);
 
-  const cashPercent=(100-sliderVal)/100;
-  const komposPercent=sliderVal/100;
+  const uangPersen=(100-sliderVal)/100;
+  const komposPersen=sliderVal/100;
 
-  const totalValue=w.harga*amount;
-  const getCash=Math.round(totalValue*cashPercent);
-  const getKompos=(amount/w.ratio*komposPercent).toFixed(1);
+  const totalHarga=s.harga*jumlah;
+  const bayarUang=Math.round(totalHarga*uangPersen);
+  const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
 
-  let method='';
-  if(sliderVal===0) method='Full cash';
-  else if(sliderVal===100) method='Full compost/POC';
-  else method='Mixed';
+  let metode='';
+  if(sliderVal===0) metode='Uang penuh';
+  else if(sliderVal===100) metode='Kompos/POC penuh';
+  else metode='Campuran';
 
-  let detail=`Type: ${w.name}<br>Weight: ${amount} kg<br>Value: IDR ${totalValue.toLocaleString('en-US')}<br>Method: ${method}`;
-  if(getCash>0) detail+=`<br>Cash: IDR ${getCash.toLocaleString('en-US')}`;
-  if(getKompos>0) detail+=`<br>Compost/POC: ${getKompos} kg/L`;
-  detail+=`<br>Stall: KomposKita Goalpara`;
+  let detail=`Jenis: ${s.name}<br>Berat: ${jumlah} kg<br>Nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>Metode: ${metode}`;
+  if(bayarUang>0) detail+=`<br>Dapat uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(komposDidapat>0) detail+=`<br>Dapat kompos/POC: ${komposDidapat} kg/L`;
+  detail+=`<br>Lapak: KomposKita Goalpara`;
 
-  addActivity('Waste Exchange',detail);
-  resetExchangeForm();
-  navTo('home');
+  addAktivitas('Penukaran Limbah',detail);
+  resetTukarForm();
+  navTo('beranda');
 }
 
-function showStallDetail(id){
-  const s=stallData.find(x=>x.id===id);
-  document.querySelectorAll('.stall-card').forEach(c=>c.classList.remove('selected'));
-  document.querySelector(`[data-stall="${id}"]`).classList.add('selected');
+/* ===== LAPAK ===== */
+function showLapakDetail(id){
+  const l=lapakData.find(x=>x.id===id);
+  selectedStall=l;
+  document.querySelectorAll('.lapak-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector(`[data-lapak="${id}"]`).classList.add('selected');
 
-  const detail=document.getElementById('stall-detail');
+  const detail=document.getElementById('lapak-detail');
   detail.style.display='block';
-  document.getElementById('stall-detail-name').textContent=s.name;
-  document.getElementById('stall-detail-info').innerHTML=`
-    <p><strong>Address:</strong><br>${s.addr}</p>
-    <p><strong>Phone:</strong><br>${s.cp}</p>
-    <p><strong>Distance:</strong> ${s.dist}</p>
-    <p><strong>Services:</strong><br>${s.services}</p>`;
+  document.getElementById('lapak-detail-name').textContent=l.name;
+  document.getElementById('lapak-detail-info').innerHTML=`
+    <p><strong>Alamat:</strong><br>${l.addr}</p>
+    <p><strong>Telepon:</strong><br>${l.cp}</p>
+    <p><strong>Jarak:</strong> ${l.dist}</p>
+    <p><strong>Layanan:</strong><br>${l.layanan}</p>`;
 
   setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
 
-function closeStallDetail(){
-  document.getElementById('stall-detail').style.display='none';
-  document.querySelectorAll('.stall-card').forEach(c=>c.classList.remove('selected'));
+function closeLapakDetail(){
+  const lapakDetail=document.getElementById('lapak-detail');
+  const stallExchangeForm=document.getElementById('stall-exchange-form');
+  const stallBuyForm=document.getElementById('stall-buy-form');
+  const lapakCloseBtn=document.getElementById('lapak-close-btn');
+  if(lapakDetail) lapakDetail.style.display='none';
+  if(stallExchangeForm) stallExchangeForm.style.display='none';
+  if(stallBuyForm) stallBuyForm.style.display='none';
+  if(lapakCloseBtn) lapakCloseBtn.textContent='Tutup';
+  document.querySelectorAll('.lapak-card').forEach(c=>c.classList.remove('selected'));
+  selectedStallAction=null;
+  selectedStallWaste=null;
+  selectedStallProduct=null;
+  selectedStallExchangeProduct=null;
 }
 
-function addActivity(title,detailHtml){
-  const list=document.getElementById('activities-list');
+function backToStallActions(){
+  document.getElementById('stall-exchange-form').style.display='none';
+  document.getElementById('stall-buy-form').style.display='none';
+  document.getElementById('lapak-close-btn').textContent='Tutup';
+  selectedStallAction=null;
+  selectedStallWaste=null;
+  selectedStallProduct=null;
+  selectedStallExchangeProduct=null;
+}
+
+/* ===== STALL ACTIONS ===== */
+function showStallAction(action){
+  selectedStallAction=action;
+  document.getElementById('stall-exchange-form').style.display='none';
+  document.getElementById('stall-buy-form').style.display='none';
+  document.getElementById('lapak-close-btn').textContent='Kembali';
+
+  if(action==='exchange'){
+    document.getElementById('stall-exchange-form').style.display='block';
+    selectedStallWaste=null;
+    selectedStallExchangeProduct=null;
+    document.querySelectorAll('#stall-exchange-form .exchange-card').forEach(c=>c.classList.remove('selected'));
+    const slider=document.getElementById('stall-tukar-slider');
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+    document.getElementById('stall-tukar-jumlah').value=1;
+    updateStallTukar();
+    setTimeout(()=>document.getElementById('stall-exchange-form').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  }else if(action==='buy'){
+    document.getElementById('stall-buy-form').style.display='block';
+    selectedStallProduct=null;
+    document.querySelectorAll('#stall-buy-form .beli-card').forEach(c=>c.classList.remove('selected'));
+    const slider=document.getElementById('stall-beli-slider');
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+    document.getElementById('stall-beli-jumlah').value=1;
+    updateStallBeli();
+    setTimeout(()=>document.getElementById('stall-buy-form').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  }
+}
+
+function selectStallWaste(type){
+  selectedStallWaste=type;
+  document.querySelectorAll('#stall-exchange-form .exchange-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#stall-exchange-form [data-waste="${type}"]`);
+  if(card) card.classList.add('selected');
+  const slider=document.getElementById('stall-tukar-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('stall-tukar-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateStallTukar();
+}
+
+function selectStallExchangeProduct(product){
+  selectedStallExchangeProduct=product;
+  document.querySelectorAll('#stall-exchange-form .exchange-product-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#stall-exchange-form [data-product="${product}"]`);
+  if(card) card.classList.add('selected');
+  updateStallTukar();
+}
+
+function updateStallTukar(){
+  if(!selectedStallWaste)return;
+  const s=sampahData[selectedStallWaste];
+  const jumlah=parseFloat(document.getElementById('stall-tukar-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('stall-tukar-slider').value);
+
+  document.getElementById('stall-tukar-slider').style.setProperty('--val',sliderVal+'%');
+
+  const uangPersen=(100-sliderVal)/100;
+  const komposPersen=sliderVal/100;
+
+  const totalHarga=s.harga*jumlah;
+  const bayarUang=Math.round(totalHarga*uangPersen);
+  const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
+
+  let desc='';
+  if(sliderVal===0) desc='Tukar sepenuhnya dengan uang';
+  else if(sliderVal===100) desc='Tukar sepenuhnya dengan kompos/POC';
+  else desc='Campuran: sebagian uang, sebagian kompos/POC';
+  document.getElementById('stall-tukar-slider-desc').textContent=desc;
+
+  const productSection=document.getElementById('stall-exchange-product-section');
+  if(productSection){
+    if(komposPersen>0){
+      productSection.style.display='block';
+      if(!selectedStallExchangeProduct){
+        const firstCard=document.querySelector('#stall-exchange-form .exchange-product-card');
+        if(firstCard) firstCard.classList.add('selected');
+        selectedStallExchangeProduct='kompos-kering';
+      }
+    }else{
+      productSection.style.display='none';
+      selectedStallExchangeProduct=null;
+      document.querySelectorAll('#stall-exchange-form .exchange-product-card').forEach(c=>c.classList.remove('selected'));
+    }
+  }
+
+  let ringkasan=`Total nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>`;
+  if(bayarUang>0) ringkasan+=`Dapat uang: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
+  if(komposDidapat>0){
+    const unit=selectedStallExchangeProduct==='poc'?'L':'kg';
+    const label=selectedStallExchangeProduct==='poc'?'POC':'Kompos Kering';
+    ringkasan+=`Dapat ${label}: ${komposDidapat} ${unit}`;
+  }
+  document.getElementById('stall-tukar-ringkasan-text').innerHTML=ringkasan;
+}
+
+function selectStallProduct(product){
+  selectedStallProduct=product;
+  document.querySelectorAll('#stall-buy-form .beli-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.querySelector(`#stall-buy-form [data-product="${product}"]`);
+  if(card) card.classList.add('selected');
+  const slider=document.getElementById('stall-beli-slider');
+  if(slider){
+    slider.value=0;
+    slider.style.setProperty('--val','0%');
+  }
+  const jumlah=document.getElementById('stall-beli-jumlah');
+  if(jumlah) jumlah.value=1;
+  updateStallBeli();
+}
+
+function updateStallBeli(){
+  if(!selectedStallProduct)return;
+  const p=produkData[selectedStallProduct];
+  const jumlah=parseFloat(document.getElementById('stall-beli-jumlah').value)||0;
+  const sliderVal=parseInt(document.getElementById('stall-beli-slider').value);
+
+  document.getElementById('stall-beli-slider').style.setProperty('--val',sliderVal+'%');
+
+  const uangPersen=(100-sliderVal)/100;
+  const limbahPersen=sliderVal/100;
+
+  const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+  const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
+
+  let desc='';
+  if(sliderVal===0) desc='Bayar sepenuhnya dengan uang';
+  else if(sliderVal===100) desc='Bayar sepenuhnya dengan limbah hijau';
+  else desc='Campuran: bayar sebagian uang, sebagian limbah hijau';
+  document.getElementById('stall-beli-slider-desc').textContent=desc;
+
+  const unitLabel=p.unit==='L'?'L limbah hijau':'kg limbah hijau';
+  let ringkasan='';
+  if(bayarUang>0) ringkasan+=`Bayar uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarLimbah>0){if(ringkasan) ringkasan+='<br>';ringkasan+=`Bayar limbah: ${bayarLimbah} ${unitLabel}`;}
+  if(!ringkasan) ringkasan='Bayar: Rp0';
+  document.getElementById('stall-beli-ringkasan-text').innerHTML=ringkasan;
+
+  const label=document.getElementById('stall-beli-jumlah-label');
+  if(label){
+    const unit=p.unit==='L'?'(Liter)':'(kg)';
+    label.textContent=`Jumlah ${unit}`;
+  }
+}
+
+let pendingTransaction=null;
+
+function showConfirmModal(type){
+  if(type==='exchange'){
+    if(!selectedStall||!selectedStallWaste)return;
+    const s=sampahData[selectedStallWaste];
+    const jumlah=parseFloat(document.getElementById('stall-tukar-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('stall-tukar-slider').value);
+
+    const uangPersen=(100-sliderVal)/100;
+    const komposPersen=sliderVal/100;
+
+    const totalHarga=s.harga*jumlah;
+    const bayarUang=Math.round(totalHarga*uangPersen);
+    const komposDidapat=(jumlah/s.rasio*komposPersen).toFixed(1);
+
+    let metode='';
+    if(sliderVal===0) metode='Uang penuh';
+    else if(sliderVal===100) metode='Kompos/POC penuh';
+    else metode='Campuran';
+
+    let detail=`Jenis: ${s.name}<br>Berat: ${jumlah} kg<br>Nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>Metode: ${metode}`;
+    if(bayarUang>0) detail+=`<br>Dapat uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(komposDidapat>0){
+      const unit=selectedStallExchangeProduct==='poc'?'L':'kg';
+      const label=selectedStallExchangeProduct==='poc'?'POC':'Kompos Kering';
+      detail+=`<br>Dapat ${label}: ${komposDidapat} ${unit}`;
+    }
+    detail+=`<br>Lapak: ${selectedStall.name}`;
+
+    pendingTransaction={type:'Penukaran Limbah',detail:detail};
+  }else if(type==='buy'){
+    if(!selectedStall||!selectedStallProduct)return;
+    const p=produkData[selectedStallProduct];
+    const jumlah=parseFloat(document.getElementById('stall-beli-jumlah').value)||0;
+    const sliderVal=parseInt(document.getElementById('stall-beli-slider').value);
+
+    const uangPersen=(100-sliderVal)/100;
+    const limbahPersen=sliderVal/100;
+
+    const bayarUang=Math.round(p.harga*jumlah*uangPersen);
+    const bayarLimbah=(p.waste*jumlah*limbahPersen).toFixed(1);
+
+    let metode='';
+    if(sliderVal===0) metode='Langsung';
+    else if(sliderVal===100) metode='Tukar limbah';
+    else metode='Campuran';
+
+    let detail=`${p.name}: ${jumlah} ${p.unit}<br>Lapak: ${selectedStall.name}<br>Metode: ${metode}`;
+    if(bayarUang>0) detail+=`<br>Bayar uang: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(bayarLimbah>0) detail+=`<br>Bayar limbah: ${bayarLimbah} kg limbah hijau`;
+
+    pendingTransaction={type:'Pembelian Kompos',detail:detail};
+  }
+
+  if(pendingTransaction){
+    document.getElementById('confirm-title').textContent='Konfirmasi Transaksi';
+    document.getElementById('confirm-msg').innerHTML=pendingTransaction.detail;
+    document.getElementById('confirm-btn').textContent=type==='exchange'?'Tukar':'Beli';
+    document.getElementById('confirm-modal').classList.add('show');
+  }
+}
+
+/* ===== UTILS ===== */
+function addAktivitas(title,detailHtml){
+  const list=document.getElementById('aktivitas-list');
   const card=document.createElement('div');
   card.className='info-card';
   card.innerHTML=`
@@ -1291,9 +2203,9 @@ function addActivity(title,detailHtml){
   list.prepend(card);
 }
 
-function showSendModal(){
-  document.getElementById('modal-title').textContent='Success!';
-  document.getElementById('modal-msg').textContent='Your organic waste delivery has been received. Our team will pick it up soon.';
+function showKirimModal(){
+  document.getElementById('modal-title').textContent='Berhasil!';
+  document.getElementById('modal-msg').textContent='Pengiriman sampah organik Anda telah diterima. Tim kami akan segera menjemput.';
   document.getElementById('modal').classList.add('show');
 }
 
@@ -1301,46 +2213,46 @@ function closeModal(){
   document.getElementById('modal').classList.remove('show');
 }
 
-function startApp(){
+function mulaiAplikasi(){
   const name=document.getElementById('splash-name').value.trim();
   if(!name){
     document.getElementById('splash-name').style.borderColor='#e53935';
     return;
   }
   localStorage.setItem('komposkita_nama',name);
-  showHome();
+  tampilkanBeranda();
 }
 
-function showHome(){
+function tampilkanBeranda(){
   const nama=localStorage.getItem('komposkita_nama')||'';
   const greeting=document.getElementById('greeting-text');
   if(nama){
-    greeting.textContent='WELCOME BACK, '+nama.toUpperCase();
+    greeting.textContent='HALO '+nama.toUpperCase()+' SELAMAT DATANG KEMBALI DI';
   }else{
-    greeting.textContent='WELCOME TO';
+    greeting.textContent='HALO SELAMAT DATANG DI';
   }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-home').classList.add('active');
+  document.getElementById('page-beranda').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  document.querySelector('[data-nav="home"]').classList.add('active');
+  document.querySelector('[data-nav="beranda"]').classList.add('active');
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
   const nama=localStorage.getItem('komposkita_nama');
   if(nama){
-    showHome();
+    tampilkanBeranda();
   }else{
     document.getElementById('page-splash').classList.add('active');
   }
-  updatePrice();
+  updateHarga();
 
   document.getElementById('splash-name').addEventListener('keydown',e=>{
-    if(e.key==='Enter') startApp();
+    if(e.key==='Enter') mulaiAplikasi();
   });
 
   document.addEventListener('click',e=>{
     if(!e.target.closest('.form-card')){
-      document.getElementById('stall-dropdown').classList.remove('show');
+      document.getElementById('lapak-dropdown').classList.remove('show');
     }
   });
 });
