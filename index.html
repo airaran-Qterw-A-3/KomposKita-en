@@ -1216,7 +1216,7 @@ body{
         </div>
       </div>
 
-      <button class="btn-beli" onclick="closeLapakDetail()" style="margin-top:12px;background:var(--card2);" id="lapak-close-btn">Close</button>
+      <button class="btn-beli" onclick="closeLapakDetail()" style="margin-top:12px;background:var(--card2);color:#000;" id="lapak-close-btn">Close</button>
     </div>
   </div>
 </div>
@@ -1387,7 +1387,7 @@ body{
   <div class="modal">
     <h3 id="modal-title">Success!</h3>
     <p id="modal-msg">Your green waste delivery has been received.</p>
-    <button onclick="closeModal()">Close</button>
+    <button onclick="closeModal()" style="color:#000;">Close</button>
   </div>
 </div>
 
@@ -1969,7 +1969,7 @@ function closeLapakDetail(){
   if(lapakDetail) lapakDetail.style.display='none';
   if(stallExchangeForm) stallExchangeForm.style.display='none';
   if(stallBuyForm) stallBuyForm.style.display='none';
-  if(lapakCloseBtn) lapakCloseBtn.textContent='Tutup';
+  if(lapakCloseBtn) lapakCloseBtn.textContent='Close';
   document.querySelectorAll('.lapak-card').forEach(c=>c.classList.remove('selected'));
   selectedStallAction=null;
   selectedStallWaste=null;
@@ -1980,7 +1980,7 @@ function closeLapakDetail(){
 function backToStallActions(){
   document.getElementById('stall-exchange-form').style.display='none';
   document.getElementById('stall-buy-form').style.display='none';
-  document.getElementById('lapak-close-btn').textContent='Tutup';
+  document.getElementById('lapak-close-btn').textContent='Close';
   selectedStallAction=null;
   selectedStallWaste=null;
   selectedStallProduct=null;
