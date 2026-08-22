@@ -650,7 +650,7 @@ body{
         <p>Rp.5.000/kg – 2 kg green waste<br>Origin: KomposKita Goalpara</p>
       </div>
     </div>
-    <div class="info-card beli-card" onclick="selectProduct('poc')" data-product="poc">
+    <div class="info-card beli-card" onclick="selectProduct('LOF')" data-product="LOF">
       <div class="card-icon">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -660,7 +660,7 @@ body{
         </svg>
       </div>
       <div class="card-body">
-        <h3>Liquid Organic Fertilizer (POC)</h3>
+        <h3>Liquid Organic Fertilizer (LOF)</h3>
         <p>Rp.20.000/L – 2 kg green waste<br>Origin: KomposKita Goalpara</p>
       </div>
     </div>
@@ -814,14 +814,14 @@ body{
           <div class="slider-labels">
             <span>Full cash</span>
             <span>Mixed</span>
-            <span>Full Compost/POC</span>
+            <span>Full Compost/LOF</span>
           </div>
           <input type="range" id="send-tukar-slider" min="0" max="100" value="0" oninput="updateSendSummary()" class="beli-slider">
           <div class="slider-desc" id="send-tukar-slider-desc">Exchange entirely with cash</div>
         </div>
 
         <div class="form-group" id="send-exchange-product-section" style="display:none;">
-          <label>Select compost/POC type:</label>
+          <label>Select compost/LOF type:</label>
           <div class="card-list" style="padding:0;margin-bottom:14px;">
             <div class="info-card exchange-product-card" onclick="selectSendExchangeProduct('kompos-kering')" data-product="kompos-kering">
               <div class="card-icon">
@@ -837,7 +837,7 @@ body{
                 <p>Rp5,000/kg</p>
               </div>
             </div>
-            <div class="info-card exchange-product-card" onclick="selectSendExchangeProduct('poc')" data-product="poc">
+            <div class="info-card exchange-product-card" onclick="selectSendExchangeProduct('LOF')" data-product="LOF">
               <div class="card-icon">
                 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -847,7 +847,7 @@ body{
                 </svg>
               </div>
               <div class="card-body">
-                <h3>Liquid Organic Fertilizer (POC)</h3>
+                <h3>Liquid Organic Fertilizer (LOF)</h3>
                 <p>Rp20,000/L</p>
               </div>
             </div>
@@ -876,7 +876,7 @@ body{
               <p>Rp.5.000/kg</p>
             </div>
           </div>
-          <div class="info-card beli-card" onclick="selectSendProduct('poc')" data-product="poc">
+          <div class="info-card beli-card" onclick="selectSendProduct('LOF')" data-product="LOF">
             <div class="card-icon">
               <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -886,7 +886,7 @@ body{
               </svg>
             </div>
             <div class="card-body">
-              <h3>Liquid Organic Fertilizer (POC)</h3>
+              <h3>Liquid Organic Fertilizer (LOF)</h3>
               <p>Rp.20.000/L</p>
             </div>
           </div>
@@ -912,7 +912,7 @@ body{
 
     <div id="send-summary" style="display:none;margin-top:14px;">
       <div class="form-card">
-        <h3>Ringkasan Transaksi</h3>
+        <h3>Transaction Summary</h3>
         <div class="ringkasan-box" id="send-ringkasan-box">
           <p id="send-ringkasan-text"></p>
         </div>
@@ -1100,14 +1100,14 @@ body{
             <div class="slider-labels">
               <span>Full cash</span>
               <span>Mixed</span>
-              <span>Full Compost/POC</span>
+              <span>Full Compost/LOF</span>
             </div>
             <input type="range" id="stall-tukar-slider" min="0" max="100" value="0" oninput="updateStallTukar()" class="beli-slider">
             <div class="slider-desc" id="stall-tukar-slider-desc">Exchange entirely with cash</div>
           </div>
 
           <div class="form-group" id="stall-exchange-product-section" style="display:none;">
-            <label>Select compost/POC type:</label>
+            <label>Select compost/LOF type:</label>
             <div class="card-list" style="padding:0;margin-bottom:14px;">
               <div class="info-card exchange-product-card" onclick="selectStallExchangeProduct('kompos-kering')" data-product="kompos-kering">
                 <div class="card-icon">
@@ -1123,7 +1123,7 @@ body{
                   <p>Rp5,000/kg</p>
                 </div>
               </div>
-              <div class="info-card exchange-product-card" onclick="selectStallExchangeProduct('poc')" data-product="poc">
+              <div class="info-card exchange-product-card" onclick="selectStallExchangeProduct('LOF')" data-product="LOF">
                 <div class="card-icon">
                   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -1133,7 +1133,7 @@ body{
                   </svg>
                 </div>
                 <div class="card-body">
-                  <h3>Liquid Organic Fertilizer (POC)</h3>
+                  <h3>Liquid Organic Fertilizer (LOF)</h3>
                   <p>Rp20,000/L</p>
                 </div>
               </div>
@@ -1148,7 +1148,7 @@ body{
           </div>
 
           <button class="btn-beli" onclick="showConfirmModal('exchange')">Exchange</button>
-          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);">Back</button>
+          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);color:#000;">Back</button>
         </div>
       </div>
 
@@ -1172,7 +1172,7 @@ body{
                 <p>Rp.5.000/kg – 2 kg green waste<br>Origin: KomposKita Goalpara</p>
               </div>
             </div>
-            <div class="info-card beli-card" onclick="selectStallProduct('poc')" data-product="poc">
+            <div class="info-card beli-card" onclick="selectStallProduct('LOF')" data-product="LOF">
               <div class="card-icon">
                 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect x="25" y="40" width="50" height="40" rx="6" fill="#000"/>
@@ -1182,7 +1182,7 @@ body{
                 </svg>
               </div>
               <div class="card-body">
-                <h3>Liquid Organic Fertilizer (POC)</h3>
+                <h3>Liquid Organic Fertilizer (LOF)</h3>
                 <p>Rp.20.000/L – 2 kg green waste<br>Origin: KomposKita Goalpara</p>
               </div>
             </div>
@@ -1212,7 +1212,7 @@ body{
           </div>
 
           <button class="btn-beli" onclick="showConfirmModal('buy')">Buy</button>
-          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);">Back</button>
+          <button class="btn-beli" onclick="backToStallActions()" style="margin-top:8px;background:var(--card2);color:#000;">Back</button>
         </div>
       </div>
 
@@ -1289,7 +1289,7 @@ body{
         <div class="slider-labels">
           <span>Full cash</span>
           <span>Mixed</span>
-          <span>Full Compost/POC</span>
+          <span>Full Compost/LOF</span>
         </div>
         <input type="range" id="tukar-slider" min="0" max="100" value="0" oninput="updateTukar()" class="beli-slider">
         <div class="slider-desc" id="tukar-slider-desc">Exchange entirely with cash</div>
@@ -1378,7 +1378,7 @@ body{
     <h3 id="confirm-title">Transaction Confirmation</h3>
     <p id="confirm-msg"></p>
     <button onclick="confirmTransaction()" id="confirm-btn">Exchange</button>
-    <button onclick="closeConfirmModal()" style="background:var(--card2);color:var(--text);margin-top:8px;">Cancel</button>
+    <button onclick="closeConfirmModal()" style="background:var(--card2);color:#000;margin-top:8px;">Cancel</button>
   </div>
 </div>
 
@@ -1401,7 +1401,7 @@ const pageMap={
 
 const produkData={
   'kompos-kering':{name:'Kompos Kering',harga:5000,waste:2,unit:'kg',asal:'KomposKita Goalpara'},
-  'poc':{name:'Pupuk Organik Cair (POC)',harga:20000,waste:2,unit:'L',asal:'KomposKita Goalpara'}
+  'LOF':{name:'Pupuk Organik Cair (LOF)',harga:20000,waste:2,unit:'L',asal:'KomposKita Goalpara'}
 };
 
 const lapakData=[
@@ -1580,8 +1580,8 @@ function updateSendSummary(){
 
     let desc='';
     if(sliderVal===0) desc='Exchange entirely with cash';
-    else if(sliderVal===100) desc='Tukar sepenuhnya dengan kompos/POC';
-    else desc='Mixed: partly cash, partly compost/POC';
+    else if(sliderVal===100) desc='Exchange entirely with compost/LOF';
+    else desc='Mixed: partly cash, partly compost/LOF';
     document.getElementById('send-tukar-slider-desc').textContent=desc;
 
     const productSection=document.getElementById('send-exchange-product-section');
@@ -1603,8 +1603,8 @@ function updateSendSummary(){
     summary=`<strong>What you get:</strong><br>`;
     if(bayarUang>0) summary+=`Cash: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
     if(komposDidapat>0){
-      const unit=selectedSendExchangeProduct==='poc'?'L':'kg';
-      const label=selectedSendExchangeProduct==='poc'?'POC':'Kompos Kering';
+      const unit=selectedSendExchangeProduct==='LOF'?'L':'kg';
+      const label=selectedSendExchangeProduct==='LOF'?'LOF':'Kompos Kering';
       summary+=`${label}: ${komposDidapat} ${unit}<br>`;
     }
     summary+=`<br><strong>Shipping Cost: Rp${tarif?tarif.toLocaleString('id-ID'):0}</strong>`;
@@ -1681,15 +1681,15 @@ function kirimSampah(){
 
     let metode='';
     if(sliderVal===0) metode='Uang penuh';
-    else if(sliderVal===100) metode='Full Compost/POC';
+    else if(sliderVal===100) metode='Full Compost/LOF';
     else metode='Campuran';
 
     msg+=`<br><br><strong>Waste Exchange</strong><br>Type: ${s.name}<br>Weight: ${jumlah} kg<br>Method: ${metode}`;
     if(bayarUang>0) msg+=`<br>Get Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
     if(komposDidapat>0){
-      const unit=selectedSendExchangeProduct==='poc'?'L':'kg';
-      const label=selectedSendExchangeProduct==='poc'?'POC':'Kompos Kering';
-      msg+=`<br>Dapat ${label}: ${komposDidapat} ${unit}`;
+      const unit=selectedSendExchangeProduct==='LOF'?'L':'kg';
+      const label=selectedSendExchangeProduct==='LOF'?'LOF':'Kompos Kering';
+      msg+=`<br>Get ${label}: ${komposDidapat} ${unit}`;
     }
     msg+=`<br><br><strong>Total to pay: Rp${tarif?tarif.toLocaleString('id-ID'):0}</strong>`;
   }else if(selectedSendAction==='buy' && selectedSendProduct){
@@ -1707,7 +1707,7 @@ function kirimSampah(){
     else metode='Campuran';
 
     msg+=`<br><br><strong>Compost Purchase</strong><br>Product: ${p.name}<br>Quantity: ${jumlah} ${p.unit}<br>Method: ${metode}`;
-    if(bayarUang>0) msg+=`<br>Bayar Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(bayarUang>0) msg+=`<br>Pay Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
     if(bayarLimbah>0) msg+=`<br>Pay waste: ${bayarLimbah} kg green waste`;
     const totalBayar=(tarif||0)+(bayarUang||0);
     msg+=`<br><br><strong>Total to pay: Rp${totalBayar.toLocaleString('id-ID')}</strong>`;
@@ -1817,7 +1817,7 @@ function updateHarga(){
   document.getElementById('slider-desc').textContent=desc;
 
   let ringkasan='';
-  if(bayarUang>0) ringkasan+=`Bayar Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarUang>0) ringkasan+=`Pay Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
   if(bayarLimbah>0){if(ringkasan) ringkasan+='<br>';ringkasan+=`Pay waste: ${bayarLimbah} kg green waste`;}
   if(!ringkasan) ringkasan='Pay: Rp0';
   document.getElementById('ringkasan-text').innerHTML=ringkasan;
@@ -1847,7 +1847,7 @@ function beliKompos(){
   else metode='Campuran';
 
   let detail=`${p.name}: ${jumlah} ${p.unit}<br>Stall: ${p.asal}<br>Method: ${metode}`;
-  if(bayarUang>0) detail+=`<br>Bayar Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarUang>0) detail+=`<br>Pay Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
   if(bayarLimbah>0) detail+=`<br>Pay waste: ${bayarLimbah} kg green waste`;
 
   addAktivitas('Compost Purchase',detail);
@@ -1898,13 +1898,13 @@ function updateTukar(){
 
   let desc='';
   if(sliderVal===0) desc='Exchange entirely with cash';
-  else if(sliderVal===100) desc=`Tukar sepenuhnya dengan kompos/POC`;
-  else desc='Mixed: partly cash, partly compost/POC';
+  else if(sliderVal===100) desc=`Exchange entirely with compost/LOF`;
+  else desc='Mixed: partly cash, partly compost/LOF';
   document.getElementById('tukar-slider-desc').textContent=desc;
 
   let ringkasan=`Total value: Rp${totalHarga.toLocaleString('id-ID')}<br>`;
   if(bayarUang>0) ringkasan+=`Get Cash: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
-  if(komposDidapat>0) ringkasan+=`Get compost/POC: ${komposDidapat} kg/L`;
+  if(komposDidapat>0) ringkasan+=`Get compost/LOF: ${komposDidapat} kg/L`;
   document.getElementById('tukar-ringkasan-text').innerHTML=ringkasan;
 }
 
@@ -1929,12 +1929,12 @@ function tukarSampah(){
 
   let metode='';
   if(sliderVal===0) metode='Uang penuh';
-  else if(sliderVal===100) metode='Full Compost/POC';
+  else if(sliderVal===100) metode='Full Compost/LOF';
   else metode='Campuran';
 
   let detail=`Type: ${s.name}<br>Weight: ${jumlah} kg<br>Nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>Method: ${metode}`;
   if(bayarUang>0) detail+=`<br>Get Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
-  if(komposDidapat>0) detail+=`<br>Get compost/POC: ${komposDidapat} kg/L`;
+  if(komposDidapat>0) detail+=`<br>Get compost/LOF: ${komposDidapat} kg/L`;
   detail+=`<br>Stall: KomposKita Goalpara`;
 
   addAktivitas('Waste Exchange',detail);
@@ -1992,7 +1992,7 @@ function showStallAction(action){
   selectedStallAction=action;
   document.getElementById('stall-exchange-form').style.display='none';
   document.getElementById('stall-buy-form').style.display='none';
-  document.getElementById('lapak-close-btn').textContent='Kembali';
+  document.getElementById('lapak-close-btn').textContent='Back';
 
   if(action==='exchange'){
     document.getElementById('stall-exchange-form').style.display='block';
@@ -2058,8 +2058,8 @@ function updateStallTukar(){
 
   let desc='';
   if(sliderVal===0) desc='Exchange entirely with cash';
-  else if(sliderVal===100) desc='Tukar sepenuhnya dengan kompos/POC';
-  else desc='Mixed: partly cash, partly compost/POC';
+  else if(sliderVal===100) desc='Exchange entirely with compost/LOF';
+  else desc='Mixed: partly cash, partly compost/LOF';
   document.getElementById('stall-tukar-slider-desc').textContent=desc;
 
   const productSection=document.getElementById('stall-exchange-product-section');
@@ -2081,9 +2081,9 @@ function updateStallTukar(){
   let ringkasan=`Total value: Rp${totalHarga.toLocaleString('id-ID')}<br>`;
   if(bayarUang>0) ringkasan+=`Get Cash: Rp${bayarUang.toLocaleString('id-ID')}<br>`;
   if(komposDidapat>0){
-    const unit=selectedStallExchangeProduct==='poc'?'L':'kg';
-    const label=selectedStallExchangeProduct==='poc'?'POC':'Kompos Kering';
-    ringkasan+=`Dapat ${label}: ${komposDidapat} ${unit}`;
+    const unit=selectedStallExchangeProduct==='LOF'?'L':'kg';
+    const label=selectedStallExchangeProduct==='LOF'?'LOF':'Kompos Kering';
+    ringkasan+=`Get ${label}: ${komposDidapat} ${unit}`;
   }
   document.getElementById('stall-tukar-ringkasan-text').innerHTML=ringkasan;
 }
@@ -2125,7 +2125,7 @@ function updateStallBeli(){
 
   const unitLabel=p.unit==='L'?'L green waste':'kg green waste';
   let ringkasan='';
-  if(bayarUang>0) ringkasan+=`Bayar Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
+  if(bayarUang>0) ringkasan+=`Pay Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
   if(bayarLimbah>0){if(ringkasan) ringkasan+='<br>';ringkasan+=`Pay waste: ${bayarLimbah} ${unitLabel}`;}
   if(!ringkasan) ringkasan='Pay: Rp0';
   document.getElementById('stall-beli-ringkasan-text').innerHTML=ringkasan;
@@ -2155,15 +2155,15 @@ function showConfirmModal(type){
 
     let metode='';
     if(sliderVal===0) metode='Uang penuh';
-    else if(sliderVal===100) metode='Full Compost/POC';
+    else if(sliderVal===100) metode='Full Compost/LOF';
     else metode='Campuran';
 
     let detail=`Type: ${s.name}<br>Weight: ${jumlah} kg<br>Nilai: Rp${totalHarga.toLocaleString('id-ID')}<br>Method: ${metode}`;
     if(bayarUang>0) detail+=`<br>Get Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
     if(komposDidapat>0){
-      const unit=selectedStallExchangeProduct==='poc'?'L':'kg';
-      const label=selectedStallExchangeProduct==='poc'?'POC':'Kompos Kering';
-      detail+=`<br>Dapat ${label}: ${komposDidapat} ${unit}`;
+      const unit=selectedStallExchangeProduct==='LOF'?'L':'kg';
+      const label=selectedStallExchangeProduct==='LOF'?'LOF':'Kompos Kering';
+      detail+=`<br>Get ${label}: ${komposDidapat} ${unit}`;
     }
     detail+=`<br>Stall: ${selectedStall.name}`;
 
@@ -2186,7 +2186,7 @@ function showConfirmModal(type){
     else metode='Campuran';
 
     let detail=`${p.name}: ${jumlah} ${p.unit}<br>Stall: ${selectedStall.name}<br>Method: ${metode}`;
-    if(bayarUang>0) detail+=`<br>Bayar Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
+    if(bayarUang>0) detail+=`<br>Pay Cash: Rp${bayarUang.toLocaleString('id-ID')}`;
     if(bayarLimbah>0) detail+=`<br>Pay waste: ${bayarLimbah} kg green waste`;
 
     pendingTransaction={type:'Compost Purchase',detail:detail};
@@ -2275,6 +2275,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 </body>
 </html>
+
+
 
 
 
